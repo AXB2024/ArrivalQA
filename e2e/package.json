@@ -1,0 +1,14 @@
+{
+  "name": "arrival-qa-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.4"
+  }
+}

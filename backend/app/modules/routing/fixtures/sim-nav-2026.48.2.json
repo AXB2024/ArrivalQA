@@ -1,0 +1,46 @@
+{
+  "description": "Simulated routing of candidate build 2026.48.2: the hotspots plus regressions at Kaiser Geary (private car park) and CPMC Van Ness (opposite side of the street).",
+  "format": 1,
+  "routes": {
+    "07b129dd-6cca-5c94-9f61-aff1c33328d0": {
+      "destination": "Saint Mary's Medical Center",
+      "endpoint": {
+        "lat": 37.7748617,
+        "lon": -122.4526667
+      },
+      "reason": "Side entrance, Fulton Street (access: students)"
+    },
+    "240e1905-f8df-5ad1-9bf1-4c4eee2b32e7": {
+      "destination": "Chinese Hospital",
+      "endpoint": {
+        "lat": 37.7952479,
+        "lon": -122.4088669
+      },
+      "reason": "Parking, Stone Street (access: private)"
+    },
+    "52f61a98-6425-578d-9513-cb77fb486b0c": {
+      "destination": "CPMC Van Ness Campus",
+      "endpoint": {
+        "lat": 37.7854515,
+        "lon": -122.4215693
+      },
+      "reason": "opposite side of the street from the primary entrance"
+    },
+    "b31d742f-0561-56af-ad17-d70a5813c741": {
+      "destination": "Kaiser Permanente Medical Center Geary Campus",
+      "endpoint": {
+        "lat": 37.7828644,
+        "lon": -122.4408089
+      },
+      "reason": "Parking, Geary Boulevard (access: private)"
+    },
+    "f7fa17fb-fa40-5bb4-bc59-c6b284698518": {
+      "destination": "California Pacific Medical Center",
+      "endpoint": {
+        "lat": 37.7900553,
+        "lon": -122.4331841
+      },
+      "reason": "Service door, Sacramento Street (access: private)"
+    }
+  }
+}

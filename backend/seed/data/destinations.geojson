@@ -1,0 +1,2830 @@
+{
+ "type": "FeatureCollection",
+ "attribution": "© OpenStreetMap contributors, ODbL",
+ "note": "Geographic data from OpenStreetMap. Points with data_source manually_curated are approximations, not surveyed locations. Vehicle behaviour is simulated separately.",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.4053655,
+     37.7563265
+    ]
+   },
+   "properties": {
+    "key": "osm-way-24446045",
+    "name": "San Francisco General Hospital",
+    "category": "hospital",
+    "address": "1001 Potrero Avenue, San Francisco, CA",
+    "osm_type": "way",
+    "osm_id": 24446045,
+    "data_source": "osm_verified",
+    "source_attribution": "© OpenStreetMap contributors, ODbL; approximate points placed by Arrival QA from OSM footprints",
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -122.4065789,
+         37.7591681
+        ],
+        [
+         -122.4067546,
+         37.7591559
+        ],
+        [
+         -122.4066772,
+         37.7583203
+        ],
+        [
+         -122.4065863,
+         37.7573766
+        ],
+        [
+         -122.4065412,
+         37.7569424
+        ],
+        [
+         -122.4065285,
+         37.7567582
+        ],
+        [
+         -122.4062997,
+         37.754388
+        ],
+        [
+         -122.404216,
+         37.7545148
+        ],
+        [
+         -122.4036798,
+         37.7545474
+        ],
+        [
+         -122.4038814,
+         37.7565574
+        ],
+        [
+         -122.4040099,
+         37.7569071
+        ],
+        [
+         -122.4047319,
+         37.7568688
+        ],
+        [
+         -122.4048507,
+         37.7568625
+        ],
+        [
+         -122.4048678,
+         37.7570407
+        ],
+        [
+         -122.4049455,
+         37.757847
+        ],
+        [
+         -122.4061495,
+         37.7588208
+        ],
+        [
+         -122.4065789,
+         37.7591681
+        ]
+       ]
+      ]
+     ]
+    },
+    "arrival_points": [
+     {
+      "label": "Main entrance, Potrero Avenue (approximate)",
+      "kind": "main_entrance",
+      "location": [
+       -122.4065285,
+       37.7567582
+      ],
+      "is_primary": true,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4066137,
+        37.7563936
+       ],
+       [
+        -122.4066448,
+        37.7567644
+       ],
+       [
+        -122.4066515,
+        37.756846
+       ],
+       [
+        -122.4066613,
+        37.7569282
+       ],
+       [
+        -122.406684,
+        37.75711
+       ]
+      ],
+      "data_source": "manually_curated",
+      "osm_node_id": null
+     },
+     {
+      "label": "SFGH Parking Garage",
+      "kind": "parking_lot",
+      "location": [
+       -122.404905,
+       37.7537335
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     },
+     {
+      "label": "Parking, 23rd Street",
+      "kind": "parking_lot",
+      "location": [
+       -122.405958,
+       37.7545835
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.4346212,
+     37.768257
+    ]
+   },
+   "properties": {
+    "key": "osm-way-112073351",
+    "name": "CPMC Davies Campus",
+    "category": "hospital",
+    "address": "601 Duboce Avenue, San Francisco, CA",
+    "osm_type": "way",
+    "osm_id": 112073351,
+    "data_source": "osm_verified",
+    "source_attribution": "© OpenStreetMap contributors, ODbL",
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -122.4337126,
+         37.7690835
+        ],
+        [
+         -122.4335637,
+         37.7675497
+        ],
+        [
+         -122.4349151,
+         37.7674677
+        ],
+        [
+         -122.4355298,
+         37.7674304
+        ],
+        [
+         -122.4356788,
+         37.7689642
+        ],
+        [
+         -122.4337126,
+         37.7690835
+        ]
+       ]
+      ]
+     ]
+    },
+    "arrival_points": [
+     {
+      "label": "Main entrance, Duboce Avenue",
+      "kind": "main_entrance",
+      "location": [
+       -122.4333975,
+       37.7691102
+      ],
+      "is_primary": true,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4329531,
+        37.7692195
+       ],
+       [
+        -122.433196,
+        37.7691941
+       ],
+       [
+        -122.4334715,
+        37.7691761
+       ],
+       [
+        -122.4335908,
+        37.7691679
+       ],
+       [
+        -122.4336659,
+        37.7691673
+       ],
+       [
+        -122.4337108,
+        37.7691669
+       ],
+       [
+        -122.4337597,
+        37.7691666
+       ],
+       [
+        -122.4338587,
+        37.7691658
+       ]
+      ],
+      "data_source": "osm_verified",
+      "osm_node_id": 358804582
+     },
+     {
+      "label": "Parking, 14th Street (access: private)",
+      "kind": "parking_lot",
+      "location": [
+       -122.4345256,
+       37.7676388
+      ],
+      "is_primary": false,
+      "is_acceptable": false,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     },
+     {
+      "label": "Parking, Noe Street (access: private)",
+      "kind": "parking_lot",
+      "location": [
+       -122.4337946,
+       37.7682691
+      ],
+      "is_primary": false,
+      "is_acceptable": false,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.4535878,
+     37.7738388
+    ]
+   },
+   "properties": {
+    "key": "osm-way-160702015",
+    "name": "Saint Mary's Medical Center",
+    "category": "hospital",
+    "address": "450 Stanyan Street, San Francisco, CA",
+    "osm_type": "way",
+    "osm_id": 160702015,
+    "data_source": "osm_verified",
+    "source_attribution": "© OpenStreetMap contributors, ODbL",
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -122.4544563,
+         37.7743385
+        ],
+        [
+         -122.4541884,
+         37.7743726
+        ],
+        [
+         -122.4539357,
+         37.7744042
+        ],
+        [
+         -122.4535178,
+         37.7744231
+        ],
+        [
+         -122.4535439,
+         37.7745464
+        ],
+        [
+         -122.4535621,
+         37.7746365
+        ],
+        [
+         -122.4535787,
+         37.7747183
+        ],
+        [
+         -122.453596,
+         37.7748069
+        ],
+        [
+         -122.4531154,
+         37.7748656
+        ],
+        [
+         -122.4527752,
+         37.7731922
+        ],
+        [
+         -122.4529744,
+         37.7731667
+        ],
+        [
+         -122.4539801,
+         37.7730383
+        ],
+        [
+         -122.4541709,
+         37.7730141
+        ],
+        [
+         -122.4544563,
+         37.7743385
+        ]
+       ]
+      ]
+     ]
+    },
+    "arrival_points": [
+     {
+      "label": "Main entrance, Hayes Street",
+      "kind": "main_entrance",
+      "location": [
+       -122.4536108,
+       37.7734564
+      ],
+      "is_primary": true,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4530685,
+        37.7730591
+       ],
+       [
+        -122.4534575,
+        37.7730094
+       ],
+       [
+        -122.45396,
+        37.7729448
+       ],
+       [
+        -122.4539659,
+        37.7729441
+       ]
+      ],
+      "data_source": "osm_verified",
+      "osm_node_id": 12602204360
+     },
+     {
+      "label": "Side entrance, Stanyan Street",
+      "kind": "side_entrance",
+      "location": [
+       -122.4540492,
+       37.7737784
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 20.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 12602218551
+     },
+     {
+      "label": "Side entrance, Hayes Street",
+      "kind": "side_entrance",
+      "location": [
+       -122.4533752,
+       37.7731756
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 20.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 12602204371
+     },
+     {
+      "label": "Parking entrance, Shrader Street",
+      "kind": "parking_entrance",
+      "location": [
+       -122.453367,
+       37.7744059
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 12888071539
+     },
+     {
+      "label": "Parking, Stanyan Street",
+      "kind": "parking_lot",
+      "location": [
+       -122.4539121,
+       37.7734671
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     },
+     {
+      "label": "Side entrance, Fulton Street (access: students)",
+      "kind": "side_entrance",
+      "location": [
+       -122.4526667,
+       37.7748617
+      ],
+      "is_primary": false,
+      "is_acceptable": false,
+      "acceptance_radius_m": 20.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 12338335622
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.4090036,
+     37.795477
+    ]
+   },
+   "properties": {
+    "key": "osm-way-160703804",
+    "name": "Chinese Hospital",
+    "category": "hospital",
+    "address": "845 Jackson Street, San Francisco, CA",
+    "osm_type": "way",
+    "osm_id": 160703804,
+    "data_source": "osm_verified",
+    "source_attribution": "© OpenStreetMap contributors, ODbL; approximate points placed by Arrival QA from OSM footprints",
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -122.4087007,
+         37.795332
+        ],
+        [
+         -122.4090369,
+         37.7952897
+        ],
+        [
+         -122.4092347,
+         37.7952651
+        ],
+        [
+         -122.4092454,
+         37.7953181
+        ],
+        [
+         -122.4093063,
+         37.7956223
+        ],
+        [
+         -122.4091089,
+         37.7956467
+        ],
+        [
+         -122.4087727,
+         37.7956891
+        ],
+        [
+         -122.4087007,
+         37.795332
+        ]
+       ]
+      ]
+     ]
+    },
+    "arrival_points": [
+     {
+      "label": "Main entrance, Jackson Street (approximate)",
+      "kind": "main_entrance",
+      "location": [
+       -122.4093063,
+       37.7956223
+      ],
+      "is_primary": true,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4097696,
+        37.7956363
+       ],
+       [
+        -122.4095627,
+        37.7956607
+       ],
+       [
+        -122.4093633,
+        37.795686
+       ],
+       [
+        -122.4090814,
+        37.7957216
+       ],
+       [
+        -122.4088713,
+        37.7957482
+       ]
+      ],
+      "data_source": "manually_curated",
+      "osm_node_id": null
+     },
+     {
+      "label": "Chinese Hospital Parking Garage",
+      "kind": "parking_lot",
+      "location": [
+       -122.409547,
+       37.7952486
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     },
+     {
+      "label": "Parking, Stone Street (access: private)",
+      "kind": "parking_lot",
+      "location": [
+       -122.4088669,
+       37.7952479
+      ],
+      "is_primary": false,
+      "is_acceptable": false,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.4319354,
+     37.7907375
+    ]
+   },
+   "properties": {
+    "key": "osm-way-160705973",
+    "name": "California Pacific Medical Center",
+    "category": "hospital",
+    "address": "2333 Buchanan Street, San Francisco, CA",
+    "osm_type": "way",
+    "osm_id": 160705973,
+    "data_source": "osm_verified",
+    "source_attribution": "© OpenStreetMap contributors, ODbL",
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -122.4308975,
+         37.7903397
+        ],
+        [
+         -122.4310826,
+         37.7903162
+        ],
+        [
+         -122.4311249,
+         37.7903109
+        ],
+        [
+         -122.4311634,
+         37.790306
+        ],
+        [
+         -122.4312807,
+         37.7902911
+        ],
+        [
+         -122.431334,
+         37.7902843
+        ],
+        [
+         -122.431477,
+         37.7902662
+        ],
+        [
+         -122.4313663,
+         37.7897186
+        ],
+        [
+         -122.4317298,
+         37.789672
+        ],
+        [
+         -122.4318353,
+         37.7901816
+        ],
+        [
+         -122.4320325,
+         37.7901561
+        ],
+        [
+         -122.432351,
+         37.7901148
+        ],
+        [
+         -122.4324107,
+         37.7904105
+        ],
+        [
+         -122.4324272,
+         37.790492
+        ],
+        [
+         -122.4335177,
+         37.7903522
+        ],
+        [
+         -122.4335918,
+         37.7907099
+        ],
+        [
+         -122.4326323,
+         37.7908427
+        ],
+        [
+         -122.4324517,
+         37.790855
+        ],
+        [
+         -122.432553,
+         37.7913706
+        ],
+        [
+         -122.4314395,
+         37.7915073
+        ],
+        [
+         -122.4314606,
+         37.7916183
+        ],
+        [
+         -122.4312361,
+         37.7916458
+        ],
+        [
+         -122.4311634,
+         37.7916547
+        ],
+        [
+         -122.431158,
+         37.79163
+        ],
+        [
+         -122.4311023,
+         37.7913547
+        ],
+        [
+         -122.4310854,
+         37.7912709
+        ],
+        [
+         -122.4308975,
+         37.7903397
+        ]
+       ]
+      ]
+     ]
+    },
+    "arrival_points": [
+     {
+      "label": "Main entrance, Sacramento Street",
+      "kind": "main_entrance",
+      "location": [
+       -122.4326061,
+       37.7901323
+      ],
+      "is_primary": true,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4321351,
+        37.7900811
+       ],
+       [
+        -122.4322964,
+        37.7900605
+       ],
+       [
+        -122.4323116,
+        37.7900586
+       ],
+       [
+        -122.4324,
+        37.7900473
+       ],
+       [
+        -122.4324985,
+        37.7900347
+       ],
+       [
+        -122.4325225,
+        37.7900317
+       ],
+       [
+        -122.4330329,
+        37.7899666
+       ]
+      ],
+      "data_source": "osm_verified",
+      "osm_node_id": 12352192177
+     },
+     {
+      "label": "Side entrance, Webster Street",
+      "kind": "side_entrance",
+      "location": [
+       -122.4323016,
+       37.7908048
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 20.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 10735499329
+     },
+     {
+      "label": "Side entrance, Webster Street 2",
+      "kind": "side_entrance",
+      "location": [
+       -122.4321587,
+       37.7911661
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 20.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 12352192195
+     },
+     {
+      "label": "Parking entrance, Clay Street",
+      "kind": "parking_entrance",
+      "location": [
+       -122.4330713,
+       37.7907727
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 10720135673
+     },
+     {
+      "label": "Clay Street Garage",
+      "kind": "parking_lot",
+      "location": [
+       -122.4331037,
+       37.7905914
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     },
+     {
+      "label": "Service door, Sacramento Street (access: private)",
+      "kind": "loading_dock",
+      "location": [
+       -122.4331841,
+       37.7900553
+      ],
+      "is_primary": false,
+      "is_acceptable": false,
+      "acceptance_radius_m": 15.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 12178874451
+     },
+     {
+      "label": "Side entrance, Sacramento Street (access: private)",
+      "kind": "side_entrance",
+      "location": [
+       -122.4329166,
+       37.7900892
+      ],
+      "is_primary": false,
+      "is_acceptable": false,
+      "acceptance_radius_m": 20.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 12352192192
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.4210109,
+     37.7473083
+    ]
+   },
+   "properties": {
+    "key": "osm-way-160709337",
+    "name": "CPMC Mission Bernal Campus",
+    "category": "hospital",
+    "address": "San Francisco, CA",
+    "osm_type": "way",
+    "osm_id": 160709337,
+    "data_source": "osm_verified",
+    "source_attribution": "© OpenStreetMap contributors, ODbL",
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -122.4202877,
+         37.7467067
+        ],
+        [
+         -122.4203943,
+         37.7479619
+        ],
+        [
+         -122.4204432,
+         37.7479809
+        ],
+        [
+         -122.4208685,
+         37.7479715
+        ],
+        [
+         -122.4212572,
+         37.7479613
+        ],
+        [
+         -122.4213164,
+         37.7479831
+        ],
+        [
+         -122.4218959,
+         37.7479456
+        ],
+        [
+         -122.4218219,
+         37.7472736
+        ],
+        [
+         -122.4212931,
+         37.7473057
+        ],
+        [
+         -122.4215676,
+         37.746514
+        ],
+        [
+         -122.4204508,
+         37.7465857
+        ],
+        [
+         -122.4203853,
+         37.7466118
+        ],
+        [
+         -122.4203527,
+         37.7466386
+        ],
+        [
+         -122.4203219,
+         37.7466676
+        ],
+        [
+         -122.4202877,
+         37.7467067
+        ]
+       ]
+      ]
+     ]
+    },
+    "arrival_points": [
+     {
+      "label": "Emergency entrance, San Jose Avenue",
+      "kind": "emergency_entrance",
+      "location": [
+       -122.4213256,
+       37.7473398
+      ],
+      "is_primary": true,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4215535,
+        37.7468931
+       ],
+       [
+        -122.4214622,
+        37.7471449
+       ],
+       [
+        -122.4214525,
+        37.747242
+       ]
+      ],
+      "data_source": "osm_verified",
+      "osm_node_id": 4119631109
+     },
+     {
+      "label": "Parking entrance, San Jose Avenue",
+      "kind": "parking_entrance",
+      "location": [
+       -122.4214418,
+       37.7466338
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 11455312771
+     },
+     {
+      "label": "Parking, Duncan Street",
+      "kind": "parking_lot",
+      "location": [
+       -122.4211285,
+       37.7467523
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     },
+     {
+      "label": "Side entrance, Cesar Chavez Street (access: no)",
+      "kind": "side_entrance",
+      "location": [
+       -122.4213791,
+       37.747954
+      ],
+      "is_primary": false,
+      "is_acceptable": false,
+      "acceptance_radius_m": 20.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 13714884717
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.4168008,
+     37.7895618
+    ]
+   },
+   "properties": {
+    "key": "osm-way-160710807",
+    "name": "Saint Francis Memorial Hospital",
+    "category": "hospital",
+    "address": "900 Hyde Street, San Francisco, CA",
+    "osm_type": "way",
+    "osm_id": 160710807,
+    "data_source": "osm_verified",
+    "source_attribution": "© OpenStreetMap contributors, ODbL; approximate points placed by Arrival QA from OSM footprints",
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -122.4160215,
+         37.7893576
+        ],
+        [
+         -122.4176408,
+         37.7891549
+        ],
+        [
+         -122.4177128,
+         37.7894703
+        ],
+        [
+         -122.4177117,
+         37.7895085
+        ],
+        [
+         -122.4169948,
+         37.7895982
+        ],
+        [
+         -122.4170689,
+         37.7899682
+        ],
+        [
+         -122.4163222,
+         37.7900616
+        ],
+        [
+         -122.4162476,
+         37.7896891
+        ],
+        [
+         -122.4160919,
+         37.7897086
+        ],
+        [
+         -122.4160215,
+         37.7893576
+        ]
+       ]
+      ]
+     ]
+    },
+    "arrival_points": [
+     {
+      "label": "Main entrance, Hyde Street (approximate)",
+      "kind": "main_entrance",
+      "location": [
+       -122.4170689,
+       37.7899682
+      ],
+      "is_primary": true,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4172721,
+        37.7903067
+       ],
+       [
+        -122.4172466,
+        37.7901786
+       ],
+       [
+        -122.4172375,
+        37.7901355
+       ],
+       [
+        -122.4172205,
+        37.7900475
+       ],
+       [
+        -122.4172058,
+        37.7899735
+       ],
+       [
+        -122.4171308,
+        37.7895968
+       ]
+      ],
+      "data_source": "manually_curated",
+      "osm_node_id": null
+     },
+     {
+      "label": "Parking entrance, Pine Street",
+      "kind": "parking_entrance",
+      "location": [
+       -122.416292,
+       37.7902625
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 12471295538
+     },
+     {
+      "label": "Parking, Pine Street",
+      "kind": "parking_lot",
+      "location": [
+       -122.4162885,
+       37.7904544
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     },
+     {
+      "label": "Parking, Pine Street (access: private)",
+      "kind": "parking_lot",
+      "location": [
+       -122.4178041,
+       37.7896862
+      ],
+      "is_primary": false,
+      "is_acceptable": false,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.4416132,
+     37.7827023
+    ]
+   },
+   "properties": {
+    "key": "osm-way-160833245",
+    "name": "Kaiser Permanente Medical Center Geary Campus",
+    "category": "hospital",
+    "address": "2425 Geary Boulevard, San Francisco, CA",
+    "osm_type": "way",
+    "osm_id": 160833245,
+    "data_source": "osm_verified",
+    "source_attribution": "© OpenStreetMap contributors, ODbL",
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -122.444277,
+         37.7825157
+        ],
+        [
+         -122.4442491,
+         37.7825301
+        ],
+        [
+         -122.4442294,
+         37.782537
+        ],
+        [
+         -122.4434929,
+         37.7826542
+        ],
+        [
+         -122.442515,
+         37.7827559
+        ],
+        [
+         -122.4410208,
+         37.7829679
+        ],
+        [
+         -122.4411649,
+         37.7836388
+        ],
+        [
+         -122.4401808,
+         37.7837635
+        ],
+        [
+         -122.4400414,
+         37.7830641
+        ],
+        [
+         -122.4396026,
+         37.7831145
+        ],
+        [
+         -122.4394885,
+         37.7825426
+        ],
+        [
+         -122.440905,
+         37.7823533
+        ],
+        [
+         -122.4413201,
+         37.7823605
+        ],
+        [
+         -122.4415161,
+         37.7823774
+        ],
+        [
+         -122.4416961,
+         37.7824036
+        ],
+        [
+         -122.4419638,
+         37.7822262
+        ],
+        [
+         -122.4425402,
+         37.7820726
+        ],
+        [
+         -122.4438287,
+         37.7819524
+        ],
+        [
+         -122.444277,
+         37.7825157
+        ]
+       ]
+      ]
+     ]
+    },
+    "arrival_points": [
+     {
+      "label": "Main entrance, O'Farrell Street",
+      "kind": "main_entrance",
+      "location": [
+       -122.4409545,
+       37.7824206
+      ],
+      "is_primary": true,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4404791,
+        37.7823176
+       ],
+       [
+        -122.4407072,
+        37.7822901
+       ],
+       [
+        -122.4408288,
+        37.7822806
+       ],
+       [
+        -122.440898,
+        37.7822734
+       ],
+       [
+        -122.4409921,
+        37.7822637
+       ],
+       [
+        -122.4410392,
+        37.7822694
+       ],
+       [
+        -122.4410917,
+        37.7822773
+       ],
+       [
+        -122.4411535,
+        37.7822851
+       ],
+       [
+        -122.4412196,
+        37.7822895
+       ],
+       [
+        -122.441318,
+        37.7822923
+       ],
+       [
+        -122.4413812,
+        37.782293
+       ]
+      ],
+      "data_source": "osm_verified",
+      "osm_node_id": 12405769870
+     },
+     {
+      "label": "Side entrance, O'Farrell Street",
+      "kind": "side_entrance",
+      "location": [
+       -122.4409638,
+       37.7823709
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 20.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 12405725378
+     },
+     {
+      "label": "Side entrance, Geary Boulevard",
+      "kind": "side_entrance",
+      "location": [
+       -122.4400356,
+       37.7830684
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 20.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 12405769821
+     },
+     {
+      "label": "Parking entrance, O'Farrell Street",
+      "kind": "parking_entrance",
+      "location": [
+       -122.4408431,
+       37.7823723
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 10832058955
+     },
+     {
+      "label": "Parking, O'Farrell Street",
+      "kind": "parking_lot",
+      "location": [
+       -122.440713,
+       37.7825713
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     },
+     {
+      "label": "Parking, Geary Boulevard (access: private)",
+      "kind": "parking_lot",
+      "location": [
+       -122.4408089,
+       37.7828644
+      ],
+      "is_primary": false,
+      "is_acceptable": false,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.4392607,
+     37.7849172
+    ]
+   },
+   "properties": {
+    "key": "osm-way-160833250",
+    "name": "UCSF Mount Zion Campus",
+    "category": "hospital",
+    "address": "1600 Divisadero Street, San Francisco, CA",
+    "osm_type": "way",
+    "osm_id": 160833250,
+    "data_source": "osm_verified",
+    "source_attribution": "© OpenStreetMap contributors, ODbL",
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -122.4379834,
+         37.7838894
+        ],
+        [
+         -122.4381915,
+         37.7838628
+        ],
+        [
+         -122.4383272,
+         37.783831
+        ],
+        [
+         -122.4385198,
+         37.7837609
+        ],
+        [
+         -122.4386623,
+         37.7836894
+        ],
+        [
+         -122.4387946,
+         37.7836258
+        ],
+        [
+         -122.4389236,
+         37.7835795
+        ],
+        [
+         -122.4390419,
+         37.7835435
+        ],
+        [
+         -122.4390543,
+         37.7835397
+        ],
+        [
+         -122.4394061,
+         37.7834862
+        ],
+        [
+         -122.4394879,
+         37.7838889
+        ],
+        [
+         -122.4402464,
+         37.7837943
+        ],
+        [
+         -122.4403236,
+         37.7841911
+        ],
+        [
+         -122.4405171,
+         37.784167
+        ],
+        [
+         -122.4406253,
+         37.7846885
+        ],
+        [
+         -122.4402892,
+         37.784731
+        ],
+        [
+         -122.4401788,
+         37.7841802
+        ],
+        [
+         -122.4395602,
+         37.7842593
+        ],
+        [
+         -122.4395398,
+         37.7842619
+        ],
+        [
+         -122.4397658,
+         37.7853462
+        ],
+        [
+         -122.440747,
+         37.7852235
+        ],
+        [
+         -122.4408231,
+         37.7856093
+        ],
+        [
+         -122.4411704,
+         37.7855675
+        ],
+        [
+         -122.4412524,
+         37.7859641
+        ],
+        [
+         -122.4401667,
+         37.7861062
+        ],
+        [
+         -122.4401359,
+         37.7859512
+        ],
+        [
+         -122.4405305,
+         37.7859018
+        ],
+        [
+         -122.4404791,
+         37.7856636
+        ],
+        [
+         -122.4400795,
+         37.7857065
+        ],
+        [
+         -122.4400224,
+         37.7854321
+        ],
+        [
+         -122.4394781,
+         37.7855054
+        ],
+        [
+         -122.4396086,
+         37.7861579
+        ],
+        [
+         -122.4388021,
+         37.7862619
+        ],
+        [
+         -122.4387707,
+         37.7861108
+        ],
+        [
+         -122.4384555,
+         37.7861519
+        ],
+        [
+         -122.4382622,
+         37.7851862
+        ],
+        [
+         -122.4377592,
+         37.7852494
+        ],
+        [
+         -122.4377338,
+         37.7851151
+        ],
+        [
+         -122.4382242,
+         37.7850531
+        ],
+        [
+         -122.4381362,
+         37.7846354
+        ],
+        [
+         -122.4379834,
+         37.7838894
+        ]
+       ]
+      ]
+     ]
+    },
+    "arrival_points": [
+     {
+      "label": "Main entrance, Sutter Street",
+      "kind": "main_entrance",
+      "location": [
+       -122.4394862,
+       37.785382
+      ],
+      "is_primary": true,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4390223,
+        37.7853653
+       ],
+       [
+        -122.4395374,
+        37.7852997
+       ],
+       [
+        -122.4397471,
+        37.785273
+       ],
+       [
+        -122.4397624,
+        37.7852709
+       ],
+       [
+        -122.4398436,
+        37.7852608
+       ],
+       [
+        -122.43992,
+        37.785251
+       ]
+      ],
+      "data_source": "osm_verified",
+      "osm_node_id": 14269335120
+     },
+     {
+      "label": "Emergency entrance, Geary Boulevard",
+      "kind": "emergency_entrance",
+      "location": [
+       -122.4373854,
+       37.7841943
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4375283,
+        37.7838249
+       ],
+       [
+        -122.4376427,
+        37.7838104
+       ],
+       [
+        -122.4377313,
+        37.7837992
+       ],
+       [
+        -122.4377931,
+        37.7837914
+       ],
+       [
+        -122.4378884,
+        37.7837795
+       ],
+       [
+        -122.4379773,
+        37.7837686
+       ]
+      ],
+      "data_source": "osm_verified",
+      "osm_node_id": 12405811902
+     },
+     {
+      "label": "Side entrance, Scott Street",
+      "kind": "side_entrance",
+      "location": [
+       -122.4377642,
+       37.7841181
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 20.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 12405811919
+     },
+     {
+      "label": "Parking entrance, Divisadero Street",
+      "kind": "parking_entrance",
+      "location": [
+       -122.440285,
+       37.7848073
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 65314594
+     },
+     {
+      "label": "1635 Divisadero Garage",
+      "kind": "parking_lot",
+      "location": [
+       -122.4405512,
+       37.7848955
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     },
+     {
+      "label": "Side entrance, Scott Street (access: private)",
+      "kind": "side_entrance",
+      "location": [
+       -122.4379482,
+       37.7847566
+      ],
+      "is_primary": false,
+      "is_acceptable": false,
+      "acceptance_radius_m": 20.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 7275860186
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.4571785,
+     37.7492974
+    ]
+   },
+   "properties": {
+    "key": "osm-way-160835902",
+    "name": "Laguna Honda Hospital And Rehabilitation Center",
+    "category": "hospital",
+    "address": "375 Laguna Honda Boulevard, San Francisco, CA",
+    "osm_type": "way",
+    "osm_id": 160835902,
+    "data_source": "osm_verified",
+    "source_attribution": "© OpenStreetMap contributors, ODbL",
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -122.4609643,
+         37.7510309
+        ],
+        [
+         -122.461018,
+         37.7511009
+        ],
+        [
+         -122.461028,
+         37.7511466
+        ],
+        [
+         -122.4610005,
+         37.7511803
+        ],
+        [
+         -122.4608832,
+         37.7512029
+        ],
+        [
+         -122.4610178,
+         37.751643
+        ],
+        [
+         -122.4607615,
+         37.7516946
+        ],
+        [
+         -122.4605839,
+         37.7517264
+        ],
+        [
+         -122.4591766,
+         37.7518469
+        ],
+        [
+         -122.4590409,
+         37.7518377
+        ],
+        [
+         -122.4588566,
+         37.7517992
+        ],
+        [
+         -122.4572834,
+         37.7512959
+        ],
+        [
+         -122.457094,
+         37.7512614
+        ],
+        [
+         -122.4568142,
+         37.7512601
+        ],
+        [
+         -122.4565981,
+         37.7512853
+        ],
+        [
+         -122.4566249,
+         37.7510693
+        ],
+        [
+         -122.4559347,
+         37.7509793
+        ],
+        [
+         -122.4552628,
+         37.7509885
+        ],
+        [
+         -122.4547701,
+         37.7509007
+        ],
+        [
+         -122.4546436,
+         37.7508237
+        ],
+        [
+         -122.4545308,
+         37.7506563
+        ],
+        [
+         -122.4544798,
+         37.7504652
+        ],
+        [
+         -122.4545195,
+         37.7497852
+        ],
+        [
+         -122.4545896,
+         37.7491961
+        ],
+        [
+         -122.4545701,
+         37.7486206
+        ],
+        [
+         -122.454296,
+         37.7486255
+        ],
+        [
+         -122.4536138,
+         37.7486378
+        ],
+        [
+         -122.4536092,
+         37.7483501
+        ],
+        [
+         -122.4536153,
+         37.7480281
+        ],
+        [
+         -122.4536136,
+         37.7478771
+        ],
+        [
+         -122.4536211,
+         37.7477326
+        ],
+        [
+         -122.4543438,
+         37.7465632
+        ],
+        [
+         -122.4549007,
+         37.7469223
+        ],
+        [
+         -122.4549651,
+         37.7469254
+        ],
+        [
+         -122.4551556,
+         37.7469424
+        ],
+        [
+         -122.4555177,
+         37.747006
+        ],
+        [
+         -122.4556638,
+         37.7470166
+        ],
+        [
+         -122.4559549,
+         37.7470092
+        ],
+        [
+         -122.4561989,
+         37.746952
+        ],
+        [
+         -122.4563853,
+         37.7468841
+        ],
+        [
+         -122.4570706,
+         37.7468016
+        ],
+        [
+         -122.4572871,
+         37.7468383
+        ],
+        [
+         -122.4577636,
+         37.7469146
+        ],
+        [
+         -122.4578643,
+         37.746931
+        ],
+        [
+         -122.4579319,
+         37.7469396
+        ],
+        [
+         -122.4580029,
+         37.7469441
+        ],
+        [
+         -122.4580716,
+         37.7469451
+        ],
+        [
+         -122.4585284,
+         37.7469418
+        ],
+        [
+         -122.45856,
+         37.7469436
+        ],
+        [
+         -122.4585905,
+         37.7469479
+        ],
+        [
+         -122.4586229,
+         37.7469578
+        ],
+        [
+         -122.4586515,
+         37.7469727
+        ],
+        [
+         -122.4586705,
+         37.7469877
+        ],
+        [
+         -122.4587148,
+         37.7470354
+        ],
+        [
+         -122.4587628,
+         37.7470838
+        ],
+        [
+         -122.4588882,
+         37.7472095
+        ],
+        [
+         -122.458896,
+         37.7472182
+        ],
+        [
+         -122.4589036,
+         37.7472272
+        ],
+        [
+         -122.458909,
+         37.7472373
+        ],
+        [
+         -122.4589107,
+         37.7472475
+        ],
+        [
+         -122.4589099,
+         37.7472572
+        ],
+        [
+         -122.4589063,
+         37.7472671
+        ],
+        [
+         -122.4588999,
+         37.7472765
+        ],
+        [
+         -122.4588137,
+         37.7473631
+        ],
+        [
+         -122.4588213,
+         37.7473741
+        ],
+        [
+         -122.4588264,
+         37.747386
+        ],
+        [
+         -122.4588298,
+         37.7473999
+        ],
+        [
+         -122.4588309,
+         37.7474128
+        ],
+        [
+         -122.4587789,
+         37.7474589
+        ],
+        [
+         -122.458754,
+         37.7474822
+        ],
+        [
+         -122.4587284,
+         37.7475084
+        ],
+        [
+         -122.458703,
+         37.7475371
+        ],
+        [
+         -122.4586802,
+         37.7475679
+        ],
+        [
+         -122.4586574,
+         37.747602
+        ],
+        [
+         -122.4586383,
+         37.7476362
+        ],
+        [
+         -122.458621,
+         37.7476725
+        ],
+        [
+         -122.4586037,
+         37.7477171
+        ],
+        [
+         -122.458592,
+         37.7477606
+        ],
+        [
+         -122.4585849,
+         37.7478078
+        ],
+        [
+         -122.4585821,
+         37.7478536
+        ],
+        [
+         -122.4585839,
+         37.7479016
+        ],
+        [
+         -122.4585903,
+         37.7479514
+        ],
+        [
+         -122.458602,
+         37.7480012
+        ],
+        [
+         -122.4586168,
+         37.7480415
+        ],
+        [
+         -122.4586324,
+         37.7480777
+        ],
+        [
+         -122.458649,
+         37.7481096
+        ],
+        [
+         -122.458662,
+         37.7481323
+        ],
+        [
+         -122.4586766,
+         37.7481622
+        ],
+        [
+         -122.4586855,
+         37.748192
+        ],
+        [
+         -122.4586904,
+         37.7482176
+        ],
+        [
+         -122.4586925,
+         37.7482445
+        ],
+        [
+         -122.4586921,
+         37.7482705
+        ],
+        [
+         -122.4586933,
+         37.7482952
+        ],
+        [
+         -122.4586978,
+         37.7483192
+        ],
+        [
+         -122.4587059,
+         37.748341
+        ],
+        [
+         -122.4587165,
+         37.7483599
+        ],
+        [
+         -122.4587117,
+         37.7483634
+        ],
+        [
+         -122.4587299,
+         37.748388
+        ],
+        [
+         -122.458734,
+         37.7483851
+        ],
+        [
+         -122.458744,
+         37.7483964
+        ],
+        [
+         -122.4587556,
+         37.7484077
+        ],
+        [
+         -122.4587773,
+         37.748424
+        ],
+        [
+         -122.4588001,
+         37.7484372
+        ],
+        [
+         -122.4588215,
+         37.7484481
+        ],
+        [
+         -122.4588428,
+         37.7484598
+        ],
+        [
+         -122.458946,
+         37.7485184
+        ],
+        [
+         -122.4590284,
+         37.7485672
+        ],
+        [
+         -122.4591173,
+         37.7486223
+        ],
+        [
+         -122.459321,
+         37.748819
+        ],
+        [
+         -122.4595037,
+         37.7489976
+        ],
+        [
+         -122.4601569,
+         37.7496272
+        ],
+        [
+         -122.4602469,
+         37.749714
+        ],
+        [
+         -122.4602906,
+         37.7497589
+        ],
+        [
+         -122.4603364,
+         37.7498097
+        ],
+        [
+         -122.460372,
+         37.749852
+        ],
+        [
+         -122.4604085,
+         37.7498979
+        ],
+        [
+         -122.4604427,
+         37.7499441
+        ],
+        [
+         -122.460473,
+         37.7499889
+        ],
+        [
+         -122.4605038,
+         37.7500395
+        ],
+        [
+         -122.460529,
+         37.7500863
+        ],
+        [
+         -122.4605547,
+         37.7501378
+        ],
+        [
+         -122.4605734,
+         37.7501781
+        ],
+        [
+         -122.4606821,
+         37.7504241
+        ],
+        [
+         -122.4606958,
+         37.7504232
+        ],
+        [
+         -122.4607766,
+         37.7506056
+        ],
+        [
+         -122.4608101,
+         37.7506855
+        ],
+        [
+         -122.4608829,
+         37.7508453
+        ],
+        [
+         -122.4609643,
+         37.7510309
+        ]
+       ]
+      ]
+     ]
+    },
+    "arrival_points": [
+     {
+      "label": "Main entrance, Laguna Honda Boulevard",
+      "kind": "main_entrance",
+      "location": [
+       -122.4590964,
+       37.7480738
+      ],
+      "is_primary": true,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4592128,
+        37.7484601
+       ],
+       [
+        -122.4591637,
+        37.7484128
+       ],
+       [
+        -122.4590922,
+        37.7483451
+       ],
+       [
+        -122.4589742,
+        37.7482333
+       ],
+       [
+        -122.4589516,
+        37.7482113
+       ],
+       [
+        -122.4589134,
+        37.7481735
+       ],
+       [
+        -122.4588819,
+        37.748141
+       ],
+       [
+        -122.4588538,
+        37.7481063
+       ],
+       [
+        -122.4588306,
+        37.7480697
+       ],
+       [
+        -122.4588118,
+        37.7480308
+       ],
+       [
+        -122.4588012,
+        37.748009
+       ],
+       [
+        -122.4587881,
+        37.7479514
+       ],
+       [
+        -122.4587828,
+        37.7479105
+       ],
+       [
+        -122.458781,
+        37.7478684
+       ],
+       [
+        -122.4587827,
+        37.7478514
+       ]
+      ],
+      "data_source": "osm_verified",
+      "osm_node_id": 5321969168
+     },
+     {
+      "label": "Parking, Laguna Honda Boulevard",
+      "kind": "parking_lot",
+      "location": [
+       -122.459404,
+       37.7476157
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     },
+     {
+      "label": "Parking, Laguna Honda Boulevard (access: private)",
+      "kind": "parking_lot",
+      "location": [
+       -122.4611375,
+       37.7503312
+      ],
+      "is_primary": false,
+      "is_acceptable": false,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.4223675,
+     37.7860517
+    ]
+   },
+   "properties": {
+    "key": "osm-way-288533921",
+    "name": "CPMC Van Ness Campus",
+    "category": "hospital",
+    "address": "1101 Van Ness Avenue, San Francisco, CA",
+    "osm_type": "way",
+    "osm_id": 288533921,
+    "data_source": "osm_verified",
+    "source_attribution": "© OpenStreetMap contributors, ODbL",
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -122.4216358,
+         37.7857679
+        ],
+        [
+         -122.4222496,
+         37.7856882
+        ],
+        [
+         -122.4223279,
+         37.785678
+        ],
+        [
+         -122.4229459,
+         37.7855978
+        ],
+        [
+         -122.4230422,
+         37.7860612
+        ],
+        [
+         -122.4230682,
+         37.7861861
+        ],
+        [
+         -122.4230993,
+         37.7863355
+        ],
+        [
+         -122.4230033,
+         37.786348
+        ],
+        [
+         -122.4224251,
+         37.7864231
+        ],
+        [
+         -122.4223759,
+         37.7864295
+        ],
+        [
+         -122.4217892,
+         37.7865057
+        ],
+        [
+         -122.4216618,
+         37.7858931
+        ],
+        [
+         -122.4216358,
+         37.7857679
+        ]
+       ]
+      ]
+     ]
+    },
+    "arrival_points": [
+     {
+      "label": "Main entrance, Geary Boulevard",
+      "kind": "main_entrance",
+      "location": [
+       -122.4216618,
+       37.7858931
+      ],
+      "is_primary": true,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4212775,
+        37.7857103
+       ],
+       [
+        -122.4213775,
+        37.7856992
+       ],
+       [
+        -122.4214848,
+        37.7856876
+       ],
+       [
+        -122.421594,
+        37.7856751
+       ],
+       [
+        -122.421987,
+        37.7856237
+       ],
+       [
+        -122.4220641,
+        37.7856136
+       ]
+      ],
+      "data_source": "osm_verified",
+      "osm_node_id": 10935261536
+     },
+     {
+      "label": "Main entrance, Franklin Street",
+      "kind": "main_entrance",
+      "location": [
+       -122.4234618,
+       37.7866932
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4232217,
+        37.78636
+       ],
+       [
+        -122.4232328,
+        37.7864141
+       ],
+       [
+        -122.4232514,
+        37.7865109
+       ],
+       [
+        -122.4233101,
+        37.7867967
+       ],
+       [
+        -122.4233268,
+        37.7868819
+       ],
+       [
+        -122.4233558,
+        37.7870249
+       ],
+       [
+        -122.4233649,
+        37.7870697
+       ]
+      ],
+      "data_source": "osm_verified",
+      "osm_node_id": 10167005342
+     },
+     {
+      "label": "Emergency entrance, Franklin Street",
+      "kind": "emergency_entrance",
+      "location": [
+       -122.4230682,
+       37.7861861
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.4231129,
+        37.7858165
+       ],
+       [
+        -122.4231356,
+        37.7859267
+       ],
+       [
+        -122.4231579,
+        37.7860464
+       ],
+       [
+        -122.423217,
+        37.7863373
+       ],
+       [
+        -122.4232328,
+        37.7864141
+       ],
+       [
+        -122.4232514,
+        37.7865109
+       ],
+       [
+        -122.4232546,
+        37.7865264
+       ]
+      ],
+      "data_source": "osm_verified",
+      "osm_node_id": 2920899617
+     },
+     {
+      "label": "Parking entrance, Geary Boulevard",
+      "kind": "parking_entrance",
+      "location": [
+       -122.4222496,
+       37.7856882
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 8602603647
+     },
+     {
+      "label": "Parking entrance, Post Street",
+      "kind": "parking_entrance",
+      "location": [
+       -122.4222602,
+       37.7866335
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 12452629499
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.3905993,
+     37.7656968
+    ]
+   },
+   "properties": {
+    "key": "osm-way-580277612",
+    "name": "UCSF Medical Center at Mission Bay",
+    "category": "hospital",
+    "address": "1825 4th Street, San Francisco, CA",
+    "osm_type": "way",
+    "osm_id": 580277612,
+    "data_source": "osm_verified",
+    "source_attribution": "© OpenStreetMap contributors, ODbL",
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -122.3907074,
+         37.7643772
+        ],
+        [
+         -122.3906699,
+         37.7643645
+        ],
+        [
+         -122.3891223,
+         37.7644917
+        ],
+        [
+         -122.3890954,
+         37.7645256
+        ],
+        [
+         -122.3890793,
+         37.7645786
+        ],
+        [
+         -122.3892586,
+         37.766337
+        ],
+        [
+         -122.3892993,
+         37.7667689
+        ],
+        [
+         -122.3893234,
+         37.7667901
+        ],
+        [
+         -122.3905465,
+         37.7667159
+        ],
+        [
+         -122.3923597,
+         37.7666036
+        ],
+        [
+         -122.392408,
+         37.7665908
+        ],
+        [
+         -122.392424,
+         37.7665527
+        ],
+        [
+         -122.3923516,
+         37.7663279
+        ],
+        [
+         -122.3922817,
+         37.7655498
+        ],
+        [
+         -122.3922296,
+         37.7650324
+        ],
+        [
+         -122.3908415,
+         37.7651151
+        ],
+        [
+         -122.3905358,
+         37.7650218
+        ],
+        [
+         -122.3906511,
+         37.7648034
+        ],
+        [
+         -122.3907208,
+         37.7645807
+        ],
+        [
+         -122.3907074,
+         37.7643772
+        ]
+       ]
+      ]
+     ]
+    },
+    "arrival_points": [
+     {
+      "label": "Main entrance, Hospital Street",
+      "kind": "main_entrance",
+      "location": [
+       -122.3904092,
+       37.765131
+      ],
+      "is_primary": true,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": [
+       [
+        -122.3906605,
+        37.7650154
+       ],
+       [
+        -122.3907244,
+        37.7649228
+       ],
+       [
+        -122.3907322,
+        37.7649115
+       ],
+       [
+        -122.3907531,
+        37.7648732
+       ],
+       [
+        -122.3907946,
+        37.764779
+       ],
+       [
+        -122.390826,
+        37.7646826
+       ]
+      ],
+      "data_source": "osm_verified",
+      "osm_node_id": 3584470229
+     },
+     {
+      "label": "Side entrance, 4th Street",
+      "kind": "side_entrance",
+      "location": [
+       -122.3904359,
+       37.7664366
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 20.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 3584470235
+     },
+     {
+      "label": "Parking entrance, Owens Street",
+      "kind": "parking_entrance",
+      "location": [
+       -122.3925831,
+       37.7656282
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 25.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 6760321345
+     },
+     {
+      "label": "Owens Street Garage",
+      "kind": "parking_lot",
+      "location": [
+       -122.3920974,
+       37.7659711
+      ],
+      "is_primary": false,
+      "is_acceptable": true,
+      "acceptance_radius_m": 60.0,
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": null
+     }
+    ]
+   }
+  }
+ ]
+}

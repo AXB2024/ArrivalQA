@@ -1,0 +1,48 @@
+# Browser tests: used by e2e/run.sh on top of docker-compose.yml, as a separate project
+# with its own database. Nothing is published on host ports and the images' own copy of the
+# code is used, so it can run next to the development stack.
+
+services:
+  db:
+    ports: !reset []
+
+  backend:
+    environment:
+      # Throwaway login for a database that only exists during the run.
+      SEED_USER_PASSWORD: e2e-only-password
+      # Fixture routing only: no test depends on Valhalla.
+      VALHALLA_URL: ""
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports: !reset []
+    volumes: !reset []
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/ready')"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  frontend:
+    ports: !reset []
+    volumes: !reset []
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5173/"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+    depends_on: !override
+      backend:
+        condition: service_healthy
+
+  tests:
+    build: ./e2e
+    # Shares the frontend's network, so the browser sees http://localhost:5173 as in development.
+    network_mode: service:frontend
+    ipc: host # Chromium needs more shared memory than Docker's default
+    environment:
+      CI: ${CI:-}
+      E2E_PASSWORD: e2e-only-password
+    volumes:
+      - ./e2e/test-results:/e2e/test-results
+    depends_on:
+      frontend:
+        condition: service_healthy

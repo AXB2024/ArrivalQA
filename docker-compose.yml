@@ -1,0 +1,75 @@
+# Arrival QA development environment.
+#   cp .env.example .env && docker compose up --build
+# Routing engine (large first-time tile build):
+#   docker compose --profile routing up --build
+
+name: arrival-qa
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-arrival_qa}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # Postgres only runs scripts placed directly in initdb.d; "zz-" runs after PostGIS's own setup.
+      - ./infra/db/init/01-create-test-database.sql:/docker-entrypoint-initdb.d/zz-01-create-test-database.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-arrival_qa}
+      TEST_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-arrival_qa}_test
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    ports:
+      - "${BACKEND_HOST_PORT:-8000}:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:8000
+      VITE_MAP_STYLE_URL: ${VITE_MAP_STYLE_URL:-}
+    ports:
+      - "${FRONTEND_HOST_PORT:-5173}:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+  valhalla:
+    profiles: ["routing"]
+    # Pinned to the image Step 7 was verified with (reports version 3.9.3-c6452269c).
+    image: ghcr.io/valhalla/valhalla-scripted@sha256:f97373a92119a7addbd59d7dbf074a16bcebb518d1b65849639ecdc1d196c6ee
+    environment:
+      tile_urls: ${VALHALLA_TILE_URL:-https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf}
+      use_tiles_ignore_pbf: "True"
+      force_rebuild: "False"
+      build_elevation: "False"
+      build_admins: "True"
+      # Off: only time-dependent routing needs it, and its download is very slow.
+      build_time_zones: "False"
+      serve_tiles: "True"
+    ports:
+      - "${VALHALLA_HOST_PORT:-8002}:8002"
+    volumes:
+      - valhalla_data:/custom_files
+
+volumes:
+  db_data:
+  valhalla_data:
