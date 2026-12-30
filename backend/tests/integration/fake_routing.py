@@ -32,6 +32,7 @@ class FakeValhalla:
         default_factory=lambda: EngineInfo(True, "3.9.3-test", "tileset:1")
     )
     status: RouteComputationStatus = RouteComputationStatus.OK
+    one_way: bool = False  # whether the route's last street is one-way
     calls: int = 0
 
     def info(self) -> EngineInfo:
@@ -46,7 +47,10 @@ class FakeValhalla:
             coordinates=[lonlat(x, y) for x, y in self.route_xy],
             distance_m=60.0,
             duration_s=12.0,
-            raw_response={"trip": {"fake": True}},
+            raw_response={
+                "trip": {"fake": True},
+                "final_edge": {"traversability": "forward" if self.one_way else "both"},
+            },
         )
 
 

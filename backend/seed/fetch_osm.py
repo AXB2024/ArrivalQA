@@ -19,12 +19,14 @@ RAW_PATH = Path(__file__).parent / "data" / "osm_hospitals_raw.json"
 # south, west, north, east: the city of San Francisco without the Farallon Islands.
 SF_BBOX = "37.703,-122.517,37.833,-122.355"
 
+# "around" measures from a hospital's outline, even for doors inside it. Entrances get 100 m
+# because San Francisco General's main door is 86 m inside its campus boundary.
 QUERY = f"""
 [out:json][timeout:120][bbox:{SF_BBOX}];
 nwr["amenity"="hospital"]->.hospitals;
 .hospitals out tags geom;
 (
-  node(around.hospitals:60)["entrance"];
+  node(around.hospitals:100)["entrance"];
   node(around.hospitals:60)["amenity"="parking_entrance"];
   node(around.hospitals:60)["emergency"="emergency_ward_entrance"];
 )->.entrances;

@@ -17,12 +17,14 @@ from app.modules.routing.engines import (
     RouteRequest,
     ValhallaClient,
     decode_polyline,
+    ends_on_one_way,
     load_fixture,
 )
 from app.modules.routing.stops import CURB_OFFSET_M, curb_stop, modelled_stop
 
 ORIGIN = Coordinate(lon=-122.42, lat=37.76)
 DESTINATION = Coordinate(lon=-122.4214, lat=37.7854)
+HYDE_STREET = {"way_id": 1388627905, "names": ["Hyde Street"], "traversability": "forward"}
 REQUEST = RouteRequest(origin=ORIGIN, destination=DESTINATION, destination_id=None)
 
 
@@ -81,6 +83,9 @@ def test_valhalla_route_sends_the_configuration_and_decodes_the_shape() -> None:
     shape = [(-122.42, 37.76), (-122.4212, 37.785), (-122.4214, 37.7853)]
 
     def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/trace_attributes":
+            seen["trace"] = json.loads(request.content)
+            return httpx.Response(200, json={"edges": [{"way_id": 1}, HYDE_STREET]})
         seen["path"] = request.url.path
         seen["body"] = json.loads(request.content)
         return httpx.Response(200, json=_route_body(shape))
@@ -101,13 +106,64 @@ def test_valhalla_route_sends_the_configuration_and_decodes_the_shape() -> None:
     assert result.duration_s == pytest.approx(539.9)
     assert result.raw_response is not None
     assert "shape" not in result.raw_response["trip"]["legs"][0]  # stored once, as geometry
+    assert decode_polyline(seen["trace"]["encoded_polyline"]) == shape
+    assert seen["trace"]["costing_options"] == {"auto": {"use_highways": 0}}
+    assert result.raw_response["final_edge"] == HYDE_STREET
+    assert ends_on_one_way(result.raw_response)
+
+
+def _trace_client(trace: Any) -> ValhallaClient:
+    """Routes normally; `trace` answers (or raises for) the final street lookup."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/trace_attributes":
+            answer: httpx.Response = trace(request)
+            return answer
+        return httpx.Response(200, json=_route_body([(-122.42, 37.76), (-122.43, 37.77)]))
+
+    return _client(handler)
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        httpx.Response(400, json={"error_code": 443, "error": "No match"}),
+        httpx.Response(200, json={"edges": []}),
+        httpx.Response(200, text="not json"),
+    ],
+)
+def test_an_unmatched_final_street_keeps_the_route_but_not_as_one_way(
+    answer: httpx.Response,
+) -> None:
+    result = _trace_client(lambda _: answer).route(REQUEST)
+    assert result.status == RouteComputationStatus.OK
+    assert result.raw_response is not None and result.raw_response["final_edge"] is None
+    assert not ends_on_one_way(result.raw_response)
+
+
+def test_a_failed_final_street_lookup_fails_the_route() -> None:
+    # Guessing the curb would store a verdict that a later run could contradict.
+    def slow(request: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("timed out", request=request)
+
+    assert _trace_client(slow).route(REQUEST).status == RouteComputationStatus.ENGINE_UNAVAILABLE
+    broken = _trace_client(lambda r: httpx.Response(500, json={}, request=r)).route(REQUEST)
+    assert broken.status == RouteComputationStatus.ENGINE_ERROR
+
+
+def test_only_a_known_single_direction_counts_as_one_way() -> None:
+    assert ends_on_one_way({"final_edge": {"traversability": "backward"}})
+    assert not ends_on_one_way({"final_edge": {"traversability": "both"}})
+    assert not ends_on_one_way({"trip": {}})  # stored before the street was recorded
+    assert not ends_on_one_way(None)
 
 
 def test_valhalla_without_preferences_sends_neither_option() -> None:
     seen: dict[str, Any] = {}
 
     def handler(request: httpx.Request) -> httpx.Response:
-        seen["body"] = json.loads(request.content)
+        if request.url.path == "/route":
+            seen["body"] = json.loads(request.content)
         return httpx.Response(200, json=_route_body([(-122.42, 37.76), (-122.43, 37.77)]))
 
     _client(handler).route(REQUEST)
@@ -265,6 +321,27 @@ def test_curb_stop_is_on_the_right_of_the_final_direction(
     east, north = _offset_m(end, stop)
     assert east == pytest.approx(expected_east, abs=0.05)
     assert north == pytest.approx(expected_north, abs=0.05)
+
+
+@pytest.mark.parametrize(
+    ("destination_lon", "one_way", "expected_east"),
+    [
+        (-122.4002, True, -CURB_OFFSET_M),  # one-way, destination on the left: left curb
+        (-122.3998, True, CURB_OFFSET_M),  # one-way, destination on the right
+        (-122.4002, False, CURB_OFFSET_M),  # two-way: always the right curb
+    ],
+)
+def test_one_way_streets_allow_the_left_curb(
+    destination_lon: float, one_way: bool, expected_east: float
+) -> None:
+    end = (-122.4, 37.76)
+    stop = curb_stop(  # northbound
+        [(-122.4, 37.759), end],
+        destination=Coordinate(lon=destination_lon, lat=37.7601),
+        one_way=one_way,
+    )
+    assert stop is not None
+    assert _offset_m(end, stop)[0] == pytest.approx(expected_east, abs=0.05)
 
 
 def test_curb_stop_skips_duplicate_final_points_and_handles_one_point() -> None:

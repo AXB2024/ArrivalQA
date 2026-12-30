@@ -20,7 +20,7 @@
     "osm_type": "way",
     "osm_id": 24446045,
     "data_source": "osm_verified",
-    "source_attribution": "© OpenStreetMap contributors, ODbL; approximate points placed by Arrival QA from OSM footprints",
+    "source_attribution": "© OpenStreetMap contributors, ODbL",
     "footprint": {
      "type": "MultiPolygon",
      "coordinates": [
@@ -100,39 +100,18 @@
     },
     "arrival_points": [
      {
-      "label": "Main entrance, Potrero Avenue (approximate)",
+      "label": "Main entrance, 23rd Street",
       "kind": "main_entrance",
       "location": [
-       -122.4065285,
-       37.7567582
+       -122.4052868,
+       37.7552283
       ],
       "is_primary": true,
       "is_acceptable": true,
       "acceptance_radius_m": 25.0,
-      "frontage_line": [
-       [
-        -122.4066137,
-        37.7563936
-       ],
-       [
-        -122.4066448,
-        37.7567644
-       ],
-       [
-        -122.4066515,
-        37.756846
-       ],
-       [
-        -122.4066613,
-        37.7569282
-       ],
-       [
-        -122.406684,
-        37.75711
-       ]
-      ],
-      "data_source": "manually_curated",
-      "osm_node_id": null
+      "frontage_line": null,
+      "data_source": "osm_verified",
+      "osm_node_id": 14533141107
      },
      {
       "label": "SFGH Parking Garage",
@@ -500,7 +479,7 @@
     "osm_type": "way",
     "osm_id": 160703804,
     "data_source": "osm_verified",
-    "source_attribution": "© OpenStreetMap contributors, ODbL; approximate points placed by Arrival QA from OSM footprints",
+    "source_attribution": "© OpenStreetMap contributors, ODbL",
     "footprint": {
      "type": "MultiPolygon",
      "coordinates": [
@@ -527,6 +506,10 @@
          37.7956223
         ],
         [
+         -122.4091543,
+         37.7956411
+        ],
+        [
          -122.4091089,
          37.7956467
         ],
@@ -544,19 +527,19 @@
     },
     "arrival_points": [
      {
-      "label": "Main entrance, Jackson Street (approximate)",
+      "label": "Main entrance, Jackson Street",
       "kind": "main_entrance",
       "location": [
-       -122.4093063,
-       37.7956223
+       -122.4091543,
+       37.7956411
       ],
       "is_primary": true,
       "is_acceptable": true,
       "acceptance_radius_m": 25.0,
       "frontage_line": [
        [
-        -122.4097696,
-        37.7956363
+        -122.4096175,
+        37.7956543
        ],
        [
         -122.4095627,
@@ -571,12 +554,16 @@
         37.7957216
        ],
        [
-        -122.4088713,
-        37.7957482
+        -122.4087646,
+        37.7957617
+       ],
+       [
+        -122.4087194,
+        37.7957674
        ]
       ],
-      "data_source": "manually_curated",
-      "osm_node_id": null
+      "data_source": "osm_verified",
+      "osm_node_id": 14533204803
      },
      {
       "label": "Chinese Hospital Parking Garage",
@@ -1052,7 +1039,7 @@
     "osm_type": "way",
     "osm_id": 160710807,
     "data_source": "osm_verified",
-    "source_attribution": "© OpenStreetMap contributors, ODbL; approximate points placed by Arrival QA from OSM footprints",
+    "source_attribution": "© OpenStreetMap contributors, ODbL",
     "footprint": {
      "type": "MultiPolygon",
      "coordinates": [
@@ -1104,43 +1091,31 @@
     },
     "arrival_points": [
      {
-      "label": "Main entrance, Hyde Street (approximate)",
+      "label": "Main entrance, Hyde Street",
       "kind": "main_entrance",
       "location": [
-       -122.4170689,
-       37.7899682
+       -122.4169171,
+       37.7895745
       ],
       "is_primary": true,
       "is_acceptable": true,
       "acceptance_radius_m": 25.0,
       "frontage_line": [
        [
-        -122.4172721,
-        37.7903067
+        -122.417192,
+        37.7899041
        ],
        [
-        -122.4172466,
-        37.7901786
+        -122.4170536,
+        37.7892092
        ],
        [
-        -122.4172375,
-        37.7901355
-       ],
-       [
-        -122.4172205,
-        37.7900475
-       ],
-       [
-        -122.4172058,
-        37.7899735
-       ],
-       [
-        -122.4171308,
-        37.7895968
+        -122.4170506,
+        37.7891941
        ]
       ],
-      "data_source": "manually_curated",
-      "osm_node_id": null
+      "data_source": "osm_verified",
+      "osm_node_id": 14533204804
      },
      {
       "label": "Parking entrance, Pine Street",

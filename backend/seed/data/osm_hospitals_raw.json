@@ -315,6 +315,10 @@
      "lon": -122.4093063
     },
     {
+     "lat": 37.7956411,
+     "lon": -122.4091543
+    },
+    {
      "lat": 37.7956467,
      "lon": -122.4091089
     },
@@ -1820,6 +1824,15 @@
    "type": "node"
   },
   {
+   "id": 358770495,
+   "lat": 37.7671667,
+   "lon": -122.436508,
+   "tags": {
+    "entrance": "yes"
+   },
+   "type": "node"
+  },
+  {
    "id": 358804582,
    "lat": 37.7691102,
    "lon": -122.4333975,
@@ -1876,6 +1889,34 @@
    "type": "node"
   },
   {
+   "id": 3835270029,
+   "lat": 37.7905487,
+   "lon": -122.4177539,
+   "tags": {
+    "entrance": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 3835270032,
+   "lat": 37.7906242,
+   "lon": -122.4177692,
+   "tags": {
+    "entrance": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 3969574173,
+   "lat": 37.7951849,
+   "lon": -122.4100089,
+   "tags": {
+    "entrance": "yes",
+    "wheelchair": "yes"
+   },
+   "type": "node"
+  },
+  {
    "id": 4018939412,
    "lat": 37.7682411,
    "lon": -122.4351567,
@@ -1894,6 +1935,15 @@
    "type": "node"
   },
   {
+   "id": 4074237493,
+   "lat": 37.7952586,
+   "lon": -122.4100237,
+   "tags": {
+    "entrance": "yes"
+   },
+   "type": "node"
+  },
+  {
    "id": 4119631109,
    "lat": 37.7473398,
    "lon": -122.4213256,
@@ -1901,6 +1951,18 @@
     "emergency": "emergency_ward_entrance",
     "entrance": "yes",
     "healthcare:speciality": "emergency"
+   },
+   "type": "node"
+  },
+  {
+   "id": 4548655358,
+   "lat": 37.7748142,
+   "lon": -122.4520393,
+   "tags": {
+    "access": "private",
+    "door": "hinged",
+    "entrance": "yes",
+    "level:ref": "1"
    },
    "type": "node"
   },
@@ -1927,6 +1989,38 @@
    "id": 6548558552,
    "lat": 37.7748354,
    "lon": -122.4531296,
+   "tags": {
+    "door": "hinged",
+    "entrance": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 6701502601,
+   "lat": 37.7824079,
+   "lon": -122.50461,
+   "tags": {
+    "access": "no",
+    "door": "hinged",
+    "entrance": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 6701502619,
+   "lat": 37.7824163,
+   "lon": -122.504184,
+   "tags": {
+    "access": "no",
+    "door": "hinged",
+    "entrance": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 6701502624,
+   "lat": 37.782409,
+   "lon": -122.5046894,
    "tags": {
     "door": "hinged",
     "entrance": "yes"
@@ -2068,6 +2162,15 @@
    "type": "node"
   },
   {
+   "id": 9854228348,
+   "lat": 37.7631729,
+   "lon": -122.4578658,
+   "tags": {
+    "entrance": "yes"
+   },
+   "type": "node"
+  },
+  {
    "id": 9893993885,
    "lat": 37.7743399,
    "lon": -122.454172,
@@ -2181,6 +2284,41 @@
    "type": "node"
   },
   {
+   "id": 11225945637,
+   "lat": 37.7820123,
+   "lon": -122.4447898,
+   "tags": {
+    "access": "permissive",
+    "door": "automatic",
+    "entrance": "yes",
+    "level": "1",
+    "wheelchair": "yes"
+   },
+   "type": "node"
+  },
+  {
+   "id": 11225945654,
+   "lat": 37.782229,
+   "lon": -122.4451161,
+   "tags": {
+    "access": "permissive",
+    "entrance": "barrier"
+   },
+   "type": "node"
+  },
+  {
+   "id": 11225945662,
+   "lat": 37.7821072,
+   "lon": -122.4449144,
+   "tags": {
+    "access": "private",
+    "door": "hinged",
+    "entrance": "yes",
+    "wheelchair": "no"
+   },
+   "type": "node"
+  },
+  {
    "id": 11455312771,
    "lat": 37.7466338,
    "lon": -122.4214418,
@@ -2252,6 +2390,17 @@
     "door": "overhead",
     "entrance": "yes",
     "level": "0"
+   },
+   "type": "node"
+  },
+  {
+   "id": 12338332684,
+   "lat": 37.7748033,
+   "lon": -122.452127,
+   "tags": {
+    "door": "hinged",
+    "entrance": "yes",
+    "level:ref": "1"
    },
    "type": "node"
   },
@@ -2620,6 +2769,28 @@
    "type": "node"
   },
   {
+   "id": 12838486468,
+   "lat": 37.763912,
+   "lon": -122.4572656,
+   "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Parnassus Avenue",
+    "door": "automatic",
+    "entrance": "main"
+   },
+   "type": "node"
+  },
+  {
+   "id": 12838486469,
+   "lat": 37.7638713,
+   "lon": -122.4575312,
+   "tags": {
+    "door": "automatic",
+    "entrance": "yes"
+   },
+   "type": "node"
+  },
+  {
    "id": 12888071539,
    "lat": 37.7744059,
    "lon": -122.453367,
@@ -2681,6 +2852,33 @@
    "id": 14269335120,
    "lat": 37.785382,
    "lon": -122.4394862,
+   "tags": {
+    "entrance": "main"
+   },
+   "type": "node"
+  },
+  {
+   "id": 14533141107,
+   "lat": 37.7552283,
+   "lon": -122.4052868,
+   "tags": {
+    "entrance": "main"
+   },
+   "type": "node"
+  },
+  {
+   "id": 14533204803,
+   "lat": 37.7956411,
+   "lon": -122.4091543,
+   "tags": {
+    "entrance": "main"
+   },
+   "type": "node"
+  },
+  {
+   "id": 14533204804,
+   "lat": 37.7895745,
+   "lon": -122.4169171,
    "tags": {
     "entrance": "main"
    },
@@ -9466,6 +9664,7 @@
     "bicycle": "designated",
     "cycleway": "no",
     "cycleway:both": "no",
+    "designation": "US-CA:SF:slow_street",
     "foot": "designated",
     "highway": "residential",
     "lanes": "2",
@@ -21684,6 +21883,9 @@
    ],
    "id": 514673436,
    "tags": {
+    "bicycle": "designated",
+    "designation": "designation=US-CA:SF:slow_street",
+    "foot": "designated",
     "highway": "residential",
     "lane_markings": "no",
     "maxspeed": "15 mph",
@@ -28269,7 +28471,8 @@
    "tags": {
     "bicycle": "designated",
     "cycleway": "shared_lane",
-    "foot": "yes",
+    "designation": "US-CA:SF:slow_street",
+    "foot": "designated",
     "highway": "residential",
     "lanes": "2",
     "motor_vehicle": "destination",
@@ -32823,10 +33026,10 @@
    "type": "way"
   }
  ],
- "generator": "Overpass API via overpass-rust v.0.3.7",
+ "generator": "Overpass API via overpass-rust v.0.5.0",
  "osm3s": {
   "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
-  "timestamp_osm_base": "2026-12-27T20:58:06Z"
+  "timestamp_osm_base": "2026-12-30T01:18:05Z"
  },
  "version": 0.6
 }

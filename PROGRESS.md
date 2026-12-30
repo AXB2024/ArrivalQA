@@ -1,9 +1,9 @@
 # Arrival QA — Progress
 
-Last verified 2026-12-29: stack healthy (Valhalla included), `make test` 374 passed (98.4% coverage), `make test-frontend` 17 passed, `make test-e2e` 19 passed, `make lint` clean, migrations at
+Last verified 2026-12-29: stack healthy (Valhalla included), `make test` 383 passed, `make test-frontend` 17 passed, `make test-e2e` 19 passed, `make lint` clean, migrations at
 `0003`. Dev DB holds 12 seeded destinations, 300 simulated trips (seed 42) with a verdict each (298 agree with the simulator's
-labels), auto-detected incidents plus one owner report, 4 clustering runs, 5 routing configurations, 34 regression tests and
-the regression runs and replays from the Step 7 checks. Decisions and their reasons live in `docs/decisions.md`; scope in `docs/requirements.md`.
+labels), 89 auto-detected incidents, 1 clustering run, 5 routing configurations, 34 regression tests, 12 regression runs and
+3 replays. Decisions and their reasons live in `docs/decisions.md`; scope in `docs/requirements.md`.
 
 ## Step status
 | Step | Status |
@@ -67,7 +67,7 @@ the regression runs and replays from the Step 7 checks. Decisions and their reas
 - New migration: `make revision m="message"`, review the file, then `make migrate`.
 - Validate stored trips that have no verdict yet and print agreement with the simulator: `make validate` (safe to re-run).
 - Cluster open incidents: `make cluster` (`eps=25 min_points=3`; same input reuses the stored run).
-- Routing engine: `make up-routing` (or `docker compose --profile routing up -d valhalla`); tiles live in the `valhalla_data` volume, so later starts take seconds.
+- Routing engine: `make up-routing` (or `docker compose --profile routing up -d valhalla`); tiles live in the `valhalla_data_v2` volume, so later starts take seconds.
   The dev `.env` has `VALHALLA_URL=http://valhalla:8002`; without Valhalla, Valhalla replays and runs return 503 and fixture configurations still work.
 - Seed routing configurations and 34 regression tests: `make seed-regression` (after `make simulate` and `make seed-users`; safe to re-run).
 - Rebuild the routing fixtures after changing the simulator's hotspots or regressions: `docker compose exec backend python -m seed.build_routing_fixtures`.
@@ -82,14 +82,17 @@ the regression runs and replays from the Step 7 checks. Decisions and their reas
 - **Demo-account password.** `.env` now has a `SEED_USER_PASSWORD`; if logging in with it fails, run `make seed-users` to apply it to the demo accounts.
 - **`make` targets need the stack running.** After a reboot, start Docker Desktop and run `make up` first.
 - **Valhalla image pinned by digest** (D-7.14); updating it, or re-downloading the NorCal extract, changes map versions and every cached route is recomputed.
-- **Valhalla's `preferred_side: same` behaves backwards with this tileset** (D-7.16); `valhalla-auto-same-side` is a candidate, not a baseline.
+- **Valhalla needs `infra/valhalla/admin-boundaries.osm.pbf`** (D-7.18); without the country outline it treats roads as left-hand traffic. The old, wrong map is still in the unused `arrival-qa_valhalla_data` volume (2.2 GB).
 - **DB init script only runs on a fresh volume.** Re-running it means `docker compose down -v`, which wipes dev data.
 - **Harmless test warning.** Every run shows Starlette's warning that `httpx` with `TestClient` is deprecated.
 - **Kept out of git:** `volume.tar.gz` (a raw database copy with password hashes; delete it if you don't need it), `.claude/settings.local.json`, `.qodo/`.
 - **Host-side tests need a virtualenv.** None exists now (the scratch one was cleared), so run tests through Docker.
-- **Three approximate entrances.** San Francisco General, Chinese Hospital and Saint Francis have computed, unverified main entrances (`manually_curated`). See Open questions in `docs/decisions.md`.
+- **San Francisco General has no frontage line.** Its main entrance is about 95 m from the nearest named street, so the wrong-side-of-the-road check is off there (D-4.22). See Open questions in `docs/decisions.md`.
+- **Dev DB recreated 2026-12-29** with the new entrances (300 trips, seed 42, no conflicts). The previous one is kept in the same Postgres server as `arrival_qa_old_entrances`; drop it when it is no longer needed.
+- **The real-street baseline is `valhalla-auto-same-side`** (D-7.19), which passes all 34 regression tests. `valhalla-auto` shows 3 new failures against it (two at UCSF Mount Zion, one at CPMC Davies): it may arrive with the entrance across a two-way street.
+- **Stop model changes need a new `STOP_MODEL_VERSION`** (`routing/stops.py`, D-7.17), so cached Valhalla routes are computed again.
 - **Changing the simulator changes old payloads.** After editing `simulator/` or the destinations file, re-running an already-ingested seed reports 409 conflicts; use a new seed or a fresh DB.
-- **Live-check data in the dev DB.** `owner@example.com` now has one vehicle (`LIVE-CHECK-0001`) and one incident report (under investigation).
+- **Live-check data is in the old DB.** The vehicle `LIVE-CHECK-0001` of `owner@example.com` and its incident report (under investigation) are only in `arrival_qa_old_entrances`.
 - **Engine rule changes need a new `ENGINE_VERSION`.** Verdicts are reused per engine version and thresholds; after changing `validation/engine.py` or a default in
   `thresholds.py`, bump the version and run `make validate`.
 - **Two expected engine/simulator disagreements.** 2 of 300 dev trips (`incorrect_arrival` landing inside a car park radius) read as alternates; Kaiser Geary's

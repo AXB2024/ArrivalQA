@@ -121,7 +121,8 @@ class RouteComputationOut(BaseModel):
     endpoint: Coordinate | None = Field(description="Last point of the route geometry.")
     modelled_stop: Coordinate | None = Field(
         description="Where a car following the route would stop: for Valhalla the endpoint "
-        "moved to the right-hand curb, for fixtures the endpoint itself."
+        "moved to the right-hand curb (on a one-way street, the curb on the destination's "
+        "side), for fixtures the endpoint itself."
     )
     route: LineStringGeometry | None
     distance_m: float | None

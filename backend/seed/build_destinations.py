@@ -39,9 +39,9 @@ class PointSpec:
 
 
 CURATION: dict[int, list[PointSpec]] = {
-    # San Francisco General Hospital: no entrances mapped in OSM.
+    # San Francisco General Hospital: Building 25, the main hospital building.
     24446045: [
-        PointSpec(K.MAIN_ENTRANCE, near_street="Potrero Avenue", primary=True),
+        PointSpec(K.MAIN_ENTRANCE, node=14533141107, primary=True),
         PointSpec(K.PARKING_LOT, parking_way=242749095),
         PointSpec(K.PARKING_LOT, parking_way=1292693467),
     ],
@@ -60,9 +60,9 @@ CURATION: dict[int, list[PointSpec]] = {
         PointSpec(K.PARKING_LOT, parking_way=1162792795),
         PointSpec(K.SIDE_ENTRANCE, node=12338335622, acceptable=False),
     ],
-    # Chinese Hospital: no entrances mapped in OSM.
+    # Chinese Hospital
     160703804: [
-        PointSpec(K.MAIN_ENTRANCE, near_street="Jackson Street", primary=True),
+        PointSpec(K.MAIN_ENTRANCE, node=14533204803, primary=True),
         PointSpec(K.PARKING_LOT, parking_way=260916204),
         PointSpec(K.PARKING_LOT, parking_way=1395040476, acceptable=False),
     ],
@@ -83,9 +83,9 @@ CURATION: dict[int, list[PointSpec]] = {
         PointSpec(K.PARKING_LOT, parking_way=539370945),
         PointSpec(K.SIDE_ENTRANCE, node=13714884717, acceptable=False),
     ],
-    # Saint Francis Memorial Hospital: no entrances mapped in OSM.
+    # Saint Francis Memorial Hospital
     160710807: [
-        PointSpec(K.MAIN_ENTRANCE, near_street="Hyde Street", primary=True),
+        PointSpec(K.MAIN_ENTRANCE, node=14533204804, primary=True),
         PointSpec(K.PARKING_ENTRANCE, node=12471295538),
         PointSpec(K.PARKING_LOT, parking_way=259922708),
         PointSpec(K.PARKING_LOT, parking_way=436474249, acceptable=False),

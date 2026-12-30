@@ -56,20 +56,26 @@ services:
     profiles: ["routing"]
     # Pinned to the image Step 7 was verified with (reports version 3.9.3-c6452269c).
     image: ghcr.io/valhalla/valhalla-scripted@sha256:f97373a92119a7addbd59d7dbf074a16bcebb518d1b65849639ecdc1d196c6ee
+    # Adds the country and state outlines, which tell Valhalla that cars drive on the right.
+    entrypoint: ["bash", "/boundaries/entrypoint.sh"]
+    command: ["build_tiles"]
     environment:
       tile_urls: ${VALHALLA_TILE_URL:-https://download.geofabrik.de/north-america/us/california/norcal-latest.osm.pbf}
       use_tiles_ignore_pbf: "True"
       force_rebuild: "False"
       build_elevation: "False"
-      build_admins: "True"
+      # Off: the extract cuts the borders off, so our entrypoint builds this database instead.
+      build_admins: "False"
       # Off: only time-dependent routing needs it, and its download is very slow.
       build_time_zones: "False"
       serve_tiles: "True"
     ports:
       - "${VALHALLA_HOST_PORT:-8002}:8002"
     volumes:
-      - valhalla_data:/custom_files
+      - valhalla_data_v2:/custom_files
+      - ./infra/valhalla:/boundaries:ro
 
 volumes:
   db_data:
-  valhalla_data:
+  # v2: the first volume's map was built for left-hand traffic and can't be corrected in place.
+  valhalla_data_v2:
