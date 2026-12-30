@@ -7,8 +7,8 @@ Needs seeded destinations, simulated trips (`make simulate`) and the demo accoun
 configurations and tests that already exist are kept.
 
 Configurations: three fixture builds (see seed/build_routing_fixtures.py) and two Valhalla
-setups that differ only in the side-of-street preference: the engine default, and
-`preferred_side: same`.
+setups that differ only in the side-of-street preference: `preferred_side: same`, which is
+the baseline to compare other Valhalla setups against (D-7.19), and the engine default.
 
 Tests (at least 30, all expecting success at the primary arrival point):
 - from incidents: the two earliest auto-detected incidents with a trip at each designed
@@ -57,10 +57,11 @@ CONFIGURATIONS: tuple[RoutingConfigurationCreate, ...] = (
         )
         for build in ("2026.44.0", "2026.48.2", "2026.50.0")
     ),
-    # Engine default: Valhalla chooses the side of the street.
+    # Engine default: Valhalla may arrive with the destination across a two-way street.
     RoutingConfigurationCreate(
         name="valhalla-auto", version="1", engine=RoutingEngine.VALHALLA, costing="auto"
     ),
+    # The baseline: arrive on the destination's side of the street.
     RoutingConfigurationCreate(
         name="valhalla-auto-same-side",
         version="1",

@@ -34,7 +34,7 @@ from app.modules.routing.schemas import (
     RoutingConfigurationOut,
     StopAssessment,
 )
-from app.modules.routing.stops import modelled_stop
+from app.modules.routing.stops import STOP_MODEL_VERSION, modelled_stop
 from app.modules.trips import service as trips_service
 from app.modules.users.models import User
 from app.modules.validation.engine import Verdict, evaluate
@@ -172,21 +172,20 @@ def request_hash(
     request: RouteRequest,
     trip_id: uuid.UUID | None,
 ) -> str:
-    canonical = json.dumps(
-        {
-            "config": config.config_hash,
-            "engine_version": engine_version,
-            "map_data_version": map_data_version,
-            "origin": [request.origin.lon, request.origin.lat],
-            "destination": [request.destination.lon, request.destination.lat],
-            "destination_id": None
-            if request.destination_id is None
-            else str(request.destination_id),
-            "trip_id": None if trip_id is None else str(trip_id),
-        },
-        sort_keys=True,
-        separators=(",", ":"),
-    )
+    inputs: dict[str, object] = {
+        "config": config.config_hash,
+        "engine_version": engine_version,
+        "map_data_version": map_data_version,
+        "origin": [request.origin.lon, request.origin.lat],
+        "destination": [request.destination.lon, request.destination.lat],
+        "destination_id": None
+        if request.destination_id is None
+        else str(request.destination_id),
+        "trip_id": None if trip_id is None else str(trip_id),
+    }
+    if config.engine == RoutingEngine.VALHALLA:  # fixture stops don't use the model
+        inputs["stop_model"] = STOP_MODEL_VERSION
+    canonical = json.dumps(inputs, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
@@ -247,7 +246,14 @@ def compute_route(
         computation_id=computation_id,
         status=result.status,
         created=True,
-        stop=modelled_stop(config.engine, result.coordinates) if ok else None,
+        stop=modelled_stop(
+            config.engine,
+            result.coordinates,
+            destination=request.destination,
+            one_way=engines.ends_on_one_way(result.raw_response),
+        )
+        if ok
+        else None,
         error_detail=result.error_detail,
     )
 
@@ -272,7 +278,12 @@ def _route_coordinates(row: ComputationRow) -> list[tuple[float, float]]:
 def stop_of(row: ComputationRow) -> Coordinate | None:
     if row.computation.status != RouteComputationStatus.OK:
         return None
-    return modelled_stop(row.configuration.engine, _route_coordinates(row))
+    return modelled_stop(
+        row.configuration.engine,
+        _route_coordinates(row),
+        destination=coordinate_from_wkb(row.computation.destination),
+        one_way=engines.ends_on_one_way(row.computation.raw_response),
+    )
 
 
 def computation_out(row: ComputationRow) -> RouteComputationOut:

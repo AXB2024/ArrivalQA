@@ -143,7 +143,7 @@ Route replay and regression tests work without this, using saved example routes.
 1. In `.env`, set `VALHALLA_URL=http://valhalla:8002`.
 2. Run `make up-routing`.
 
-The first start downloads the map of Northern California and prepares it. That takes a while and needs several gigabytes of disk space; later starts take seconds. It's ready when http://localhost:8000/api/v1/health/ready shows `"routing_engine":"ok"`. Then choose `valhalla-auto` as a routing configuration.
+The first start downloads the map of Northern California and prepares it. That takes a while and needs several gigabytes of disk space; later starts take seconds. It's ready when http://localhost:8000/api/v1/health/ready shows `"routing_engine":"ok"`. Then choose `valhalla-auto-same-side` as a routing configuration. It is also the baseline to compare other Valhalla configurations against.
 
 ### Stop, restart or start over
 
@@ -204,12 +204,12 @@ The endpoints, with example requests and responses, are described in [docs/archi
 
 - A destination's entrances are known in advance. An arrival can only be judged against entrances that are in the database.
 - An arrival counts as correct within 20 to 60 m of an entrance, depending on its type. These distances were chosen for San Francisco hospitals.
-- Cars drive on the right, so a car following a route stops at the right-hand curb.
+- Cars drive on the right, so a car following a route stops at the right-hand curb. On a one-way street it can also stop at the left one.
 
 **Known limitations**
 
 - The demo failure rates describe the simulator, not any real car. Some failures were built in so the application has something to find.
-- Three main entrances (San Francisco General, Chinese Hospital and Saint Francis) are approximate, because OpenStreetMap doesn't map them. They are labelled as approximate.
+- Stops on the wrong side of the road can't be detected at San Francisco General's main entrance, because it is too far from any named street.
 - Simulated GPS tracks are simple L-shaped paths and don't follow real streets. Only the end of a trip affects its verdict.
 - Clusters are updated when an engineer asks, not automatically.
 - The website has no sign-up page or user management. Owners can sign up through the API, and the other roles come from `make seed-users`.

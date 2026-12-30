@@ -785,6 +785,16 @@ These don't matter for local use with simulated data. They need to be done befor
 
 **What it costs:** arrival points have to be entered for each destination, and unusual places may need a new rule. Any change to a rule needs a new engine version, so old and new verdicts aren't mixed up (D-5.10).
 
+### Trade-off 4: real mapped entrances instead of computed ones
+
+**Decision:** every arrival point comes from an OpenStreetMap element. Where the map had no main entrance (San Francisco General, Chinese Hospital and Saint Francis), this project added the door to OpenStreetMap and fetched it from there (D-4.22).
+
+**Alternatives considered:** keep an approximate entrance, computed as the building corner nearest the street in the address, or type the coordinates into the seed code.
+
+**Why this wins here:** a verdict is only as good as the entrance it is measured against. At San Francisco General the computed corner was about 200 m from the mapped door, while the acceptance radius is 25 m, so a car at the real door would not have matched the main entrance. Using the public map also means that anyone can check a point.
+
+**What it costs:** the data depends on the map being right, and nobody else has checked the three added doors yet. San Francisco General's door is about 95 m from the nearest named street, too far for a frontage line, so the application can't detect a stop on the wrong side of the road there. Moving an entrance also changes the simulated trips, so existing demo data has to be recreated.
+
 ---
 
 ## 7. Error handling, logging and edge cases

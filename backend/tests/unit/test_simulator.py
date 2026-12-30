@@ -62,7 +62,7 @@ def test_seed_data_meets_the_requirements() -> None:
         }
         assert "OpenStreetMap" in destination.seed.source_attribution
     kinds = Counter(p.data_source.value for d in loaded for p in d.seed.arrival_points)
-    assert kinds["osm_verified"] > kinds["manually_curated"] > 0
+    assert set(kinds) == {"osm_verified"}  # no approximate points left (D-4.22)
 
 
 # --- generated trips --------------------------------------------------------------------

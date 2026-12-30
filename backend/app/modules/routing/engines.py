@@ -31,6 +31,8 @@ FIXTURE_SPEED_MPS = 8.33  # 30 km/h, only to give fixture routes a plausible dur
 
 # Valhalla error codes that mean "these locations can't be routed", not "Valhalla broke".
 _VALHALLA_NO_ROUTE_CODES = frozenset({154, 170, 171, 172, 442, 443})
+# Key in a stored Valhalla response for the street the route ends on (see _final_edge).
+FINAL_EDGE_KEY = "final_edge"
 
 
 @dataclass(frozen=True)
@@ -60,6 +62,13 @@ class RouteResult:
     @property
     def endpoint(self) -> tuple[float, float] | None:
         return self.coordinates[-1] if self.coordinates else None
+
+
+def ends_on_one_way(raw_response: dict[str, Any] | None) -> bool:
+    """Whether cars can use the route's last street in only one direction. False when that
+    isn't known, as for fixtures and routes stored before the street was recorded."""
+    edge = (raw_response or {}).get(FINAL_EDGE_KEY)
+    return isinstance(edge, dict) and edge.get("traversability") in ("forward", "backward")
 
 
 class RoutingClient(Protocol):
@@ -154,6 +163,31 @@ class ValhallaClient:
             payload["costing_options"] = {self._costing: self._costing_options}
         return payload
 
+    def _final_edge(self, shape: str) -> dict[str, Any] | None:
+        """The street segment a route ends on. /route doesn't say whether it is one-way, so
+        the route's own shape is looked up again. None when Valhalla can't match the shape;
+        connection failures and server errors raise httpx.HTTPError."""
+        payload: dict[str, Any] = {
+            "encoded_polyline": shape,
+            "costing": self._costing,
+            "shape_match": "walk_or_snap",
+            "filters": {
+                "attributes": ["edge.way_id", "edge.names", "edge.traversability"],
+                "action": "include",
+            },
+        }
+        if self._costing_options:
+            payload["costing_options"] = {self._costing: self._costing_options}
+        with self._http() as http:
+            response = http.post("/trace_attributes", json=payload)
+        if response.status_code >= 500:
+            response.raise_for_status()
+        try:
+            edge = response.json()["edges"][-1]
+        except (ValueError, KeyError, TypeError, IndexError):
+            return None
+        return edge if isinstance(edge, dict) else None
+
     def route(self, request: RouteRequest) -> RouteResult:
         try:
             with self._http() as http:
@@ -202,6 +236,18 @@ class ValhallaClient:
                 RouteComputationStatus.ENGINE_ERROR,
                 error_detail="Valhalla returned a route with fewer than two points",
                 raw_response=body,
+            )
+        try:
+            body[FINAL_EDGE_KEY] = self._final_edge(trip["legs"][-1]["shape"])
+        except httpx.TransportError as exc:
+            return RouteResult(
+                RouteComputationStatus.ENGINE_UNAVAILABLE,
+                error_detail=f"final street lookup: {type(exc).__name__}",
+            )
+        except httpx.HTTPStatusError as exc:
+            return RouteResult(
+                RouteComputationStatus.ENGINE_ERROR,
+                error_detail=f"final street lookup: HTTP {exc.response.status_code}",
             )
         # The shape is kept in `coordinates`; storing it twice would only bloat the row.
         for leg in body["trip"]["legs"]:

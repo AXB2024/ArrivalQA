@@ -168,6 +168,33 @@ def test_valhalla_replay_judges_the_curb_the_route_arrives_at(
     assert valhalla.calls == 2
 
 
+def test_a_one_way_street_allows_the_left_curb_but_a_divided_road_does_not(
+    api: TestClient, db: Session, site: Site, valhalla: FakeValhalla
+) -> None:
+    qa = _headers(api, db, UserRole.QA_ENGINEER)
+    config_id = _config(api, qa, VALHALLA_BODY)
+    trip = _trip(db, site)
+    url = f"/api/v1/trips/{trip.id}/replays"
+    body = {"routing_configuration_id": config_id}
+
+    valhalla.one_way = True
+    valhalla.route_xy = list(EASTBOUND)  # the entrance is on the left
+    one_way = api.post(url, json=body, headers=qa).json()
+    assert one_way["assessment"]["outcome"] == "success"
+    # The stop is worked out again from the stored route, and must be the same one.
+    reused = api.post(url, json=body, headers=qa).json()
+    assert reused["created"] is False
+    assert reused["computation"]["modelled_stop"] == one_way["computation"]["modelled_stop"]
+    assert reused["assessment"] == one_way["assessment"]
+
+    # The far half of a divided road is one-way too, but its left curb is the median.
+    valhalla.route_xy = [(-60.0, -22.0), (0.0, -22.0)]
+    valhalla.info_result = EngineInfo(True, "3.9.3-test", "tileset:2")
+    divided = api.post(url, json=body, headers=qa).json()
+    assert divided["assessment"]["outcome"] == "incorrect"
+    assert divided["assessment"]["reason_code"] == "WRONG_SIDE_OF_ROAD"
+
+
 def test_engine_outages_are_recorded_and_reported(
     api: TestClient, db: Session, site: Site, valhalla: FakeValhalla
 ) -> None:
