@@ -136,6 +136,19 @@ def test_an_experimental_verdict_does_not_move_the_metrics(api: TestClient, db: 
     assert (arrivals["completed_trips"], arrivals["successful"], arrivals["failed"]) == (1, 1, 0)
 
 
+def test_a_trip_judged_again_after_a_data_change_is_counted_once(
+    api: TestClient, db: Session
+) -> None:
+    trip = _trip(db, make_software_version(db), None)
+    _verdict(db, trip, INCORRECT, facts_hash="a" * 64, is_current=False, is_latest_run=False)
+    _verdict(db, trip, SUCCESS, facts_hash="b" * 64)
+    db.commit()
+
+    arrivals = api.get(URL, headers=_headers(api, db, UserRole.QA_ENGINEER)).json()["arrivals"]
+
+    assert (arrivals["completed_trips"], arrivals["successful"], arrivals["failed"]) == (1, 1, 0)
+
+
 def test_period_is_half_open_and_filters_trips_and_incidents(
     api: TestClient, db: Session, versions: tuple[SoftwareVersion, SoftwareVersion]
 ) -> None:

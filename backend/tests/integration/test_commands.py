@@ -72,6 +72,28 @@ def test_backfill_is_safe_to_repeat(
     assert (_count(db, ArrivalValidation), _count(db, Incident)) == (1, 1)
 
 
+def test_backfill_revalidates_only_trips_whose_destination_changed(
+    db: Session,
+    site: Site,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(backfill, "BATCH_SIZE", 1)  # up-to-date batches must not end the run
+    _trip(db, site, (0, 40), SimulationLabel.SUCCESS)
+    make_trip(db)  # no destination: unaffected by the change
+    db.commit()
+    backfill.main()
+    assert "Validated 2 trips" in capsys.readouterr().out
+
+    site.main.location = point_ewkt(0, 38)
+    db.commit()
+    assert backfill.main() == 0
+
+    output = capsys.readouterr().out
+    assert "Validated 1 trips (1 success)" in output
+    assert "1/1 agree" in output
+
+
 def test_backfill_without_trips_says_so(
     db: Session, site: Site, capsys: pytest.CaptureFixture[str]
 ) -> None:

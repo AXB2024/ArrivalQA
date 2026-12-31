@@ -14,9 +14,13 @@ from app.db.columns import created_at_column, str_enum, uuid_pk
 class ArrivalValidation(Base):
     """A persisted, explainable verdict of the arrival validation engine.
 
-    A subject can be validated many times (new engine version, new thresholds); exactly one
-    result per subject is flagged `is_current`, and re-running with the same engine version
-    and thresholds is a no-op thanks to the partial unique indexes below.
+    A subject can be validated many times (new engine version, new thresholds, changed
+    destination data); exactly one result per subject is flagged `is_current`, and re-running
+    with the same engine version, thresholds and measured facts is a no-op thanks to the
+    partial unique indexes below.
+
+    `is_latest_run` marks the newest result per subject, engine version and thresholds, so
+    counts over one threshold set see each subject once, however often its facts changed.
     """
 
     __tablename__ = "arrival_validations"
@@ -31,6 +35,7 @@ class ArrivalValidation(Base):
             "trip_id",
             "engine_version",
             "thresholds_hash",
+            "facts_hash",
             unique=True,
             postgresql_where=text("trip_id IS NOT NULL"),
         ),
@@ -39,8 +44,25 @@ class ArrivalValidation(Base):
             "incident_id",
             "engine_version",
             "thresholds_hash",
+            "facts_hash",
             unique=True,
             postgresql_where=text("incident_id IS NOT NULL"),
+        ),
+        Index(
+            "uq_arrival_validations_latest_trip_run",
+            "trip_id",
+            "engine_version",
+            "thresholds_hash",
+            unique=True,
+            postgresql_where=text("is_latest_run AND trip_id IS NOT NULL"),
+        ),
+        Index(
+            "uq_arrival_validations_latest_incident_run",
+            "incident_id",
+            "engine_version",
+            "thresholds_hash",
+            unique=True,
+            postgresql_where=text("is_latest_run AND incident_id IS NOT NULL"),
         ),
         Index(
             "uq_arrival_validations_current_trip",
@@ -88,5 +110,9 @@ class ArrivalValidation(Base):
     thresholds: Mapped[dict[str, Any]] = mapped_column(JSONB)
     engine_version: Mapped[str] = mapped_column(String(20))
     thresholds_hash: Mapped[str] = mapped_column(String(64))
+    # ValidationFacts.digest(). NULL only on verdicts stored before migration 0004: their facts
+    # are unknown, so they are never reused.
+    facts_hash: Mapped[str | None] = mapped_column(String(64))
     is_current: Mapped[bool] = mapped_column(server_default=true())
+    is_latest_run: Mapped[bool] = mapped_column(server_default=true())
     created_at: Mapped[datetime] = created_at_column()

@@ -27,13 +27,14 @@ def completed_trips_by_verdict(
         select(SoftwareVersion.version, ArrivalValidation.outcome, func.count())
         .select_from(Trip)
         .join(SoftwareVersion, SoftwareVersion.id == Trip.software_version_id)
-        # At most one row per trip: the run's unique index covers exactly these columns.
+        # At most one row per trip: uq_arrival_validations_latest_trip_run covers these columns.
         .outerjoin(
             ArrivalValidation,
             and_(
                 ArrivalValidation.trip_id == Trip.id,
                 ArrivalValidation.engine_version == engine_version,
                 ArrivalValidation.thresholds_hash == thresholds_hash,
+                ArrivalValidation.is_latest_run,
             ),
         )
         .where(Trip.status == TripStatus.COMPLETED)

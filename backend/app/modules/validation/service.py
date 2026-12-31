@@ -7,6 +7,7 @@ belongs with are written together or not at all.
 
 import uuid
 from dataclasses import dataclass
+from datetime import datetime
 
 from sqlalchemy.orm import Session
 
@@ -86,6 +87,7 @@ def _store(
     destination_id: uuid.UUID | None,
     verdict: Verdict,
     thresholds: ValidationThresholds,
+    facts_hash: str,
 ) -> ArrivalValidation:
     values = {
         "subject_type": subject,
@@ -102,7 +104,9 @@ def _store(
         "thresholds": thresholds.model_dump(mode="json"),
         "engine_version": ENGINE_VERSION,
         "thresholds_hash": thresholds.digest(),
+        "facts_hash": facts_hash,
         "is_current": False,
+        "is_latest_run": False,  # make_current sets both flags
     }
     validation_id = repository.insert_run(db, subject, values)
     # The subject row is locked, so no concurrent run can have inserted the same key.
@@ -120,23 +124,26 @@ def _run(
     data: ValidationInput,
     thresholds: ValidationThresholds,
 ) -> RunResult:
+    facts = gather_facts(db, data, thresholds)
+    facts_hash = facts.digest()
     existing = repository.find_run(
         db,
         subject,
         subject_id,
         engine_version=ENGINE_VERSION,
         thresholds_hash=thresholds.digest(),
+        facts_hash=facts_hash,
     )
     if existing is not None:
-        # Same engine and thresholds: the verdict is deterministic, so reuse it.
+        # Same engine, thresholds and facts: the verdict is deterministic, so reuse it.
         repository.make_current(db, existing, subject)
         return RunResult(existing, created=False)
-    facts = gather_facts(db, data, thresholds)
     verdict = evaluate(facts, thresholds)
     # An id that matches no destination is kept out of the foreign key.
     destination_id = data.destination_id if facts.destination_name is not None else None
     return RunResult(
-        _store(db, subject, subject_id, destination_id, verdict, thresholds), created=True
+        _store(db, subject, subject_id, destination_id, verdict, thresholds, facts_hash),
+        created=True,
     )
 
 
@@ -147,6 +154,33 @@ def run_for_trip(
     if trip is None:
         raise NotFoundError("Trip not found.", code="TRIP_NOT_FOUND")
     return _run(db, ValidationSubject.TRIP, trip.id, trip_input(trip), thresholds)
+
+
+def outdated_trips(
+    db: Session,
+    *,
+    after: tuple[datetime, uuid.UUID] | None,
+    limit: int,
+    thresholds: ValidationThresholds = DEFAULT_THRESHOLDS,
+) -> tuple[list[uuid.UUID], tuple[datetime, uuid.UUID] | None]:
+    """Look at the next `limit` trips after the cursor. Returns those without a verdict for
+    this engine version, these thresholds and today's destination data, and the next cursor
+    (None when there are no more trips)."""
+    rows = repository.trips_with_latest_facts(
+        db,
+        engine_version=ENGINE_VERSION,
+        thresholds_hash=thresholds.digest(),
+        after=after,
+        limit=limit,
+    )
+    outdated = [
+        trip.id
+        for trip, facts_hash in rows
+        if facts_hash is None
+        or facts_hash != gather_facts(db, trip_input(trip), thresholds).digest()
+    ]
+    cursor = (rows[-1][0].started_at, rows[-1][0].id) if rows else None
+    return outdated, cursor
 
 
 def run_for_incident(

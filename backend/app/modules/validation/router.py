@@ -62,8 +62,8 @@ def get_trip_validation(trip_id: uuid.UUID, db: DbSession, viewer: CurrentUser) 
     summary="Validate the trip again, optionally with other thresholds (engineers)",
     description=(
         "Omitted thresholds take their defaults (see `GET /validations/thresholds`). The "
-        "result becomes the trip's current verdict. The same engine version and thresholds "
-        "always give the same verdict, so repeating a run returns the stored one. Only "
+        "result becomes the trip's current verdict. Repeating a run returns the stored "
+        "verdict, unless the engine version or the destination data has changed since. Only "
         "default-threshold runs open auto-detected incidents."
     ),
     responses=_AUTH | {404: {"description": "Not found"}},

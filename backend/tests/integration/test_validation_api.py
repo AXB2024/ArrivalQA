@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -15,7 +15,7 @@ from app.db.models import ArrivalValidation, Incident
 from app.modules.validation.facts import ValidationInput, gather_facts
 from app.modules.validation.thresholds import DEFAULT_THRESHOLDS
 from tests.integration.factories import make_trip, make_user_with_password
-from tests.integration.site import Site, coord, make_site
+from tests.integration.site import Site, box_ewkt, coord, make_site, point_ewkt
 from tests.integration.test_auth_api import login
 from tests.telemetry_payloads import trip_payload
 
@@ -308,3 +308,63 @@ def test_revalidation_rejects_bad_thresholds_and_wrong_roles(
         "/api/v1/trips/00000000-0000-0000-0000-000000000000/validation", headers=engineer
     )
     assert missing.status_code == 404
+
+
+def test_changed_destination_data_gives_a_new_verdict(
+    api: TestClient, db: Session, site: Site
+) -> None:
+    body = _ingest(api, site, (0, 40), simulation_label="success")  # 40 m from the main entrance
+    url = f"/api/v1/trips/{body['trip_id']}/validation"
+    headers = _engineer(api, db)
+    assert body["validation_outcome"] == "incorrect"
+    original = api.post(url, headers=headers).json()
+    assert original["created"] is False
+
+    site.main.location = point_ewkt(0, 38)  # the entrance's position is corrected
+    db.commit()
+    corrected = api.post(url, headers=headers).json()
+    assert corrected["created"] is True
+    assert corrected["validation"]["outcome"] == "success"
+    assert corrected["validation"]["is_current"] is True
+    assert api.post(url, headers=headers).json()["created"] is False
+
+    # Only the newest default verdict counts.
+    agreement_url = "/api/v1/validations/simulation-agreement"
+    agreement = api.get(agreement_url, headers=headers).json()
+    assert (agreement["total"], agreement["agreeing"]) == (1, 1)
+
+    # Undoing the change brings the first verdict back instead of storing a third.
+    site.main.location = point_ewkt(0, 0)
+    db.commit()
+    undone = api.post(url, headers=headers).json()
+    assert undone["created"] is False
+    assert undone["validation"]["id"] == original["validation"]["id"]
+    agreement = api.get(agreement_url, headers=headers).json()
+    assert (agreement["total"], agreement["agreeing"]) == (1, 0)
+
+
+def test_changed_neighbour_gives_a_new_verdict(api: TestClient, db: Session, site: Site) -> None:
+    body = _ingest(api, site, (2, 1))
+    url = f"/api/v1/trips/{body['trip_id']}/validation"
+    headers = _engineer(api, db)
+
+    site.neighbour.footprint = box_ewkt(-20, -5, 20, 5)  # now covers the stop
+    site.hospital.footprint = None
+    db.commit()
+
+    run = api.post(url, headers=headers).json()
+    assert run["created"] is True
+    assert run["validation"]["reason_code"] == "OTHER_PROPERTY"
+
+
+def test_verdict_without_a_fingerprint_is_not_reused(
+    api: TestClient, db: Session, site: Site
+) -> None:
+    body = _ingest(api, site, (2, 1))
+    db.execute(update(ArrivalValidation).values(facts_hash=None))  # stored before migration 0004
+    db.commit()
+    url = f"/api/v1/trips/{body['trip_id']}/validation"
+    headers = _engineer(api, db)
+
+    assert api.post(url, headers=headers).json()["created"] is True
+    assert api.post(url, headers=headers).json()["created"] is False

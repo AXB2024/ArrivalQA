@@ -1,7 +1,7 @@
 """Engine version and the configurable distance thresholds it uses.
 
-A stored verdict is identified by (subject, ENGINE_VERSION, thresholds hash), so changing a
-default here, or the decision rules in engine.py, must come with a new ENGINE_VERSION:
+A stored verdict is identified by (subject, ENGINE_VERSION, thresholds hash, facts hash), so
+changing a default here, or the decision rules in engine.py, must come with a new ENGINE_VERSION:
 otherwise re-running would return the old verdicts as if nothing had changed.
 """
 

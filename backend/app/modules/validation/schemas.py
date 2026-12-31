@@ -47,7 +47,7 @@ class TripValidationRun(BaseModel):
     validation: ValidationOut
     created: bool = Field(
         description="False when this trip had already been validated with the same engine "
-        "version and thresholds; the stored verdict is returned and made current."
+        "version, thresholds and destination data; the stored verdict is returned and made current."
     )
     incident_id: uuid.UUID | None = Field(
         description="The auto-detected incident for this trip, when the default-threshold "

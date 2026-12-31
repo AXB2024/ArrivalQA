@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import text, update
 from sqlalchemy.orm import Session
 
-from app.core.enums import IncidentStatus, UserRole, VehicleModel
+from app.core.enums import IncidentSource, IncidentStatus, UserRole, VehicleModel
 from app.db.models import Incident, User, Vehicle
 from app.modules.incidents import service as incidents_service
 from tests.integration.factories import (
@@ -204,6 +204,59 @@ def test_owners_see_only_their_own_reports(api: TestClient, db: Session, site: S
     assert owner_reports["total"] == 2
     simulated = api.get(f"{URL}?is_simulated=true", headers=_headers(api, manager)).json()
     assert simulated["total"] == 1
+
+
+def _detected(db: Session, vehicle: Vehicle) -> Incident:
+    incident = make_incident(
+        db,
+        vehicle_id=vehicle.id,
+        software_version_id=vehicle.software_version_id,
+        is_simulated=False,
+    )
+    db.commit()
+    return incident
+
+
+def test_owners_see_incidents_detected_on_their_own_vehicles(
+    api: TestClient, db: Session, site: Site
+) -> None:
+    alice, alice_vehicle = _owner_with_vehicle(db)
+    bob, bob_vehicle = _owner_with_vehicle(db)
+    detected = _detected(db, alice_vehicle)
+    _detected(db, bob_vehicle)
+    headers = _headers(api, alice)
+    report = api.post(URL, json=_report(alice_vehicle), headers=headers).json()
+
+    both = api.get(URL, headers=headers).json()
+    assert both["total"] == 2
+    assert {item["id"] for item in both["items"]} == {str(detected.id), report["id"]}
+    only_detected = api.get(f"{URL}?source=auto_detected", headers=headers).json()
+    assert [item["id"] for item in only_detected["items"]] == [str(detected.id)]
+    # A filter can only narrow what an owner sees, never reach another owner's vehicle.
+    assert api.get(f"{URL}?vehicle_id={bob_vehicle.id}", headers=headers).json()["total"] == 0
+
+    detail = api.get(f"{URL}/{detected.id}", headers=headers)
+    assert detail.status_code == 200, detail.text
+    assert detail.json()["source"] == IncidentSource.AUTO_DETECTED
+    assert api.get(f"{URL}/{detected.id}", headers=_headers(api, bob)).status_code == 404
+
+
+def test_after_a_vehicle_changes_owner_reports_stay_with_their_reporter(
+    api: TestClient, db: Session, site: Site
+) -> None:
+    alice, vehicle = _owner_with_vehicle(db)
+    bob, _ = _owner_with_vehicle(db)
+    report = api.post(URL, json=_report(vehicle), headers=_headers(api, alice)).json()
+    detected = _detected(db, vehicle)
+    vehicle.owner_id = bob.id
+    db.commit()
+
+    def visible(user: User) -> list[str]:
+        items = api.get(URL, headers=_headers(api, user)).json()["items"]
+        return [item["id"] for item in items]
+
+    assert visible(alice) == [report["id"]]
+    assert visible(bob) == [str(detected.id)]
 
 
 # --- Lifecycle ---------------------------------------------------------------------------

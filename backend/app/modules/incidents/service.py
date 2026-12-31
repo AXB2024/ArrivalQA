@@ -320,14 +320,15 @@ def open_auto_incident(
 
 
 def _owner_scope(viewer: User) -> uuid.UUID | None:
-    """Owners see only the incidents they reported; engineers and managers see all."""
+    """Owners see the incidents they reported and those detected on their own vehicles;
+    engineers and managers see all (D-5.28)."""
     return viewer.id if viewer.role == UserRole.VEHICLE_OWNER else None
 
 
 def list_incidents(
     db: Session, viewer: User, filters: IncidentFilters, params: PageParams
 ) -> Page[IncidentOut]:
-    scoped = replace(filters, reporter_id=_owner_scope(viewer))
+    scoped = replace(filters, visible_to_owner=_owner_scope(viewer))
     rows, total = repository.list_incidents(
         db, scoped, offset=params.offset, limit=params.page_size
     )
@@ -340,10 +341,9 @@ def list_incidents(
 
 
 def get_incident(db: Session, viewer: User, incident_id: uuid.UUID) -> IncidentDetailOut:
-    incident = repository.get_model(db, incident_id)
     owner = _owner_scope(viewer)
-    # Someone else's report returns 404, not 403, so its existence isn't confirmed.
-    if incident is None or (owner is not None and incident.reporter_id != owner):
+    # Someone else's incident returns 404, not 403, so its existence isn't confirmed.
+    if owner is not None and not repository.is_visible_to_owner(db, incident_id, owner):
         raise _not_found()
     return _detail(db, incident_id)
 
