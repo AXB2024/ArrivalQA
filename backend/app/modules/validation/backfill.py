@@ -1,9 +1,10 @@
-"""Validate every stored trip that has no default-threshold verdict yet, open incidents for
-incorrect arrivals, then print how the verdicts compare with the simulator's labels.
+"""Validate every stored trip whose default-threshold verdict is missing or was based on
+destination data that has changed since, open incidents for incorrect arrivals, then print how
+the verdicts compare with the simulator's labels.
 
     docker compose exec backend python -m app.modules.validation.backfill
 
-Safe to re-run: trips that already have a verdict for this engine version are skipped.
+Safe to re-run: trips whose verdict is up to date are skipped.
 """
 
 import sys
@@ -11,10 +12,8 @@ from collections import Counter
 
 from app.core.database import get_session_factory
 from app.modules.validation import detection
-from app.modules.validation import repository as validation_repository
 from app.modules.validation import service as validation_service
 from app.modules.validation.schemas import SimulationAgreementOut
-from app.modules.validation.thresholds import DEFAULT_THRESHOLDS, ENGINE_VERSION
 
 BATCH_SIZE = 50
 
@@ -37,14 +36,12 @@ def main() -> int:
     outcomes: Counter[str] = Counter()
     incidents = 0
     with session_factory() as db:
+        cursor = None
         while True:
-            trip_ids = validation_repository.trips_without_run(
-                db,
-                engine_version=ENGINE_VERSION,
-                thresholds_hash=DEFAULT_THRESHOLDS.digest(),
-                limit=BATCH_SIZE,
+            trip_ids, cursor = validation_service.outdated_trips(
+                db, after=cursor, limit=BATCH_SIZE
             )
-            if not trip_ids:
+            if cursor is None:
                 break
             for trip_id in trip_ids:
                 result = detection.validate_and_detect(db, trip_id)

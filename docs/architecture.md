@@ -276,7 +276,9 @@ erDiagram
         jsonb metrics "every measured distance"
         jsonb thresholds "distances used"
         varchar engine_version
+        varchar facts_hash "fingerprint of the measured facts"
         boolean is_current "one per trip or incident"
+        boolean is_latest_run "one per subject, engine version and thresholds"
     }
     incidents {
         uuid id PK
@@ -422,13 +424,14 @@ erDiagram
 
 ### Rules the database enforces itself
 
-These hold even if two requests arrive at the same moment or a program has a bug (D-2.19, D-2.32):
+These hold even if two requests arrive at the same moment or a program has a bug (D-5.25, D-2.32):
 
 - A trip is stored once per `external_trip_id`, and a GPS point once per position in the trip.
 - A trip can cause at most one automatically detected incident.
 - An owner's report is stored once per retry key.
 - A destination has at most one active primary arrival point.
-- A trip or incident has exactly one current verdict once it has been judged.
+- A trip or incident has at most one current verdict.
+- The same engine version, thresholds and measured facts store one verdict per trip or incident.
 - An incident has a resolution reason exactly when it is resolved.
 - A regression run can't compare a configuration with itself.
 
@@ -466,7 +469,7 @@ Interactive documentation, always matching the running code, is at http://localh
 | `POST /trips/{id}/validation` | Judge again, with other distances if wanted | Engineers |
 | `GET /validations`, `/validations/simulation-agreement` | All verdicts; how often they match the simulator | Staff |
 | `POST /incidents` | Report an incident | Owners |
-| `GET /incidents`, `/incidents/{id}` | Incidents with history and verdicts | Logged in (owners: own) |
+| `GET /incidents`, `/incidents/{id}` | Incidents with history and verdicts | Logged in (owners: own reports, and detected on own cars) |
 | `PATCH /incidents/{id}` | Change status or assignee | Engineers |
 | `POST /clustering/runs` | Group open incidents now | Engineers |
 | `GET /clustering/runs/latest`, `/clusters`, `/clusters/{id}` | Clusters and their incidents | Staff |
@@ -718,7 +721,7 @@ The `summary` in the response, from comparing demo builds 2026.44.0 and 2026.48.
 
 Each endpoint lists the roles it accepts, and the server checks them. The website hides buttons a role can't use, but only as a convenience (D-3.13, D-8.7). An automated test checks that every endpoint outside a short public list refuses callers without credentials (D-9.5).
 
-Owners can only read their own cars, trips and reports. Asking for someone else's returns "not found" rather than "forbidden", so the answer doesn't confirm that the record exists. Signing up always creates an owner account; nobody can give themselves another role (D-3.14).
+Owners can only read their own cars and trips, their own reports, and incidents detected on their cars (D-5.28). Asking for someone else's returns "not found" rather than "forbidden", so the answer doesn't confirm that the record exists. Signing up always creates an owner account; nobody can give themselves another role (D-3.14).
 
 ### Keys and secrets
 
@@ -783,7 +786,7 @@ These don't matter for local use with simulated data. They need to be done befor
 
 **Why this wins here:** the requirements ask for the same answer every time and a reason for every result. With fixed rules, each verdict names the one rule that decided it, and an engineer can check it by hand. Regression testing depends on this too: if the judge changed its mind between runs, a "new failure" might not be the route's fault. There is also no real, labelled data to train a model on.
 
-**What it costs:** arrival points have to be entered for each destination, and unusual places may need a new rule. Any change to a rule needs a new engine version, so old and new verdicts aren't mixed up (D-5.10).
+**What it costs:** arrival points have to be entered for each destination, and unusual places may need a new rule. Any change to a rule needs a new engine version, so old and new verdicts aren't mixed up. Changed destination data gives a new verdict the next time a trip is validated; `make validate` finds every trip this affects (D-5.24, D-5.26).
 
 ### Trade-off 4: real mapped entrances instead of computed ones
 

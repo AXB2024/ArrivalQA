@@ -31,15 +31,15 @@ export function IncidentsPage() {
   return (
     <>
       <PageHeader
-        title={staff ? "Navigation incidents" : "My incident reports"}
-        subtitle={staff ? "Reported by owners or detected from trips, newest first." : "Reports you sent and how far their investigation is."}
+        title={staff ? "Navigation incidents" : "My incidents"}
+        subtitle={staff ? "Reported by owners or detected from trips, newest first." : "Reports you sent and wrong arrivals detected on your cars, newest first."}
         actions={owner && <Link to="/report" className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white">Report an incident</Link>}
       />
       <FilterBar>
         <Select label="Status" placeholder="Any" options={statusOptions} value={values.status} onChange={(v) => setFilter("status", v)} />
         <Select label="Failure" placeholder="Any" options={categoryOptions} value={values.category} onChange={(v) => setFilter("category", v)} />
         <Select label="Destination" placeholder="Any" options={destinations} value={values.destination_id} onChange={(v) => setFilter("destination_id", v)} />
-        {staff && <Select label="Source" placeholder="Any" options={sourceOptions} value={values.source} onChange={(v) => setFilter("source", v)} />}
+        <Select label="Source" placeholder="Any" options={sourceOptions} value={values.source} onChange={(v) => setFilter("source", v)} />
         {staff && <TextFilter label="Software version" placeholder="2026.48.2" value={values.software_version} onApply={(v) => setFilter("software_version", v)} />}
         {engineer && <Select label="Assigned to" placeholder="Anyone" options={[{ value: "me", label: "Me" }]} value={assigned} onChange={(v) => setFilter("assigned", v)} />}
       </FilterBar>
@@ -50,7 +50,7 @@ export function IncidentsPage() {
               filtered || page > 1 ? (
                 <Empty title="No incidents match">Change or clear a filter to see more.</Empty>
               ) : (
-                <Empty title="No incidents yet">{owner ? "When navigation takes you to the wrong place, report it here." : "Incorrect arrivals appear here as trips are ingested."}</Empty>
+                <Empty title="No incidents yet">{owner ? "When navigation takes you to the wrong place, report it here. Wrong arrivals detected on your cars also appear here." : "Incorrect arrivals appear here as trips are ingested."}</Empty>
               )
             ) : (
               <>

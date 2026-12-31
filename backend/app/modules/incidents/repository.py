@@ -3,13 +3,13 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import Select, func, select, text
+from sqlalchemy import ColumnElement, Select, and_, func, or_, select, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.core.enums import FailureCategory, IncidentSource, IncidentStatus
 from app.modules.incidents.models import Incident, IncidentHistory
-from app.modules.vehicles.models import SoftwareVersion
+from app.modules.vehicles.models import SoftwareVersion, Vehicle
 
 
 @dataclass(frozen=True)
@@ -20,7 +20,7 @@ class IncidentRow:
 
 @dataclass(frozen=True)
 class IncidentFilters:
-    reporter_id: uuid.UUID | None = None
+    visible_to_owner: uuid.UUID | None = None
     status: IncidentStatus | None = None
     category: FailureCategory | None = None
     source: IncidentSource | None = None
@@ -48,7 +48,7 @@ def find_by_request(
 
 def insert_report(db: Session, values: dict[str, Any]) -> uuid.UUID | None:
     """Insert an owner report; None means one with the same (reporter, Idempotency-Key)
-    already exists, which the partial unique index decides (D-2.19)."""
+    already exists, which the partial unique index decides (D-5.25)."""
     statement = (
         insert(Incident)
         .values(**values)
@@ -113,6 +113,23 @@ def get_model(db: Session, incident_id: uuid.UUID) -> Incident | None:
     return db.get(Incident, incident_id)
 
 
+def _visible_to(owner_id: uuid.UUID) -> ColumnElement[bool]:
+    """What a vehicle owner may see: their own reports, and incidents detected automatically
+    on vehicles they own now. Someone else's report about the same vehicle stays hidden."""
+    return or_(
+        Incident.reporter_id == owner_id,
+        and_(
+            Incident.source == IncidentSource.AUTO_DETECTED,
+            Incident.vehicle_id.in_(select(Vehicle.id).where(Vehicle.owner_id == owner_id)),
+        ),
+    )
+
+
+def is_visible_to_owner(db: Session, incident_id: uuid.UUID, owner_id: uuid.UUID) -> bool:
+    query = select(Incident.id).where(Incident.id == incident_id, _visible_to(owner_id))
+    return db.scalar(query) is not None
+
+
 def _rows() -> Select[tuple[Incident, str]]:
     return select(Incident, SoftwareVersion.version).join(
         SoftwareVersion, SoftwareVersion.id == Incident.software_version_id
@@ -129,7 +146,6 @@ def list_incidents(
 ) -> tuple[list[IncidentRow], int]:
     query = _rows()
     conditions = [
-        (filters.reporter_id, Incident.reporter_id),
         (filters.status, Incident.status),
         (filters.category, Incident.category),
         (filters.source, Incident.source),
@@ -143,6 +159,8 @@ def list_incidents(
     for value, column in conditions:
         if value is not None:
             query = query.where(column == value)
+    if filters.visible_to_owner is not None:
+        query = query.where(_visible_to(filters.visible_to_owner))
     if filters.occurred_from is not None:
         query = query.where(Incident.occurred_at >= filters.occurred_from)
     if filters.occurred_to is not None:

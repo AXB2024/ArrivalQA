@@ -100,7 +100,11 @@ def incident_filters(
 @router.get(
     "",
     response_model=Page[IncidentOut],
-    summary="List incidents, newest first (owners see only their own reports)",
+    summary="List incidents, newest first",
+    description=(
+        "Owners see the incidents they reported and those detected automatically on their own "
+        "vehicles; engineers and managers see all."
+    ),
     responses={401: {"description": "Not authenticated"}},
 )
 def list_incidents(

@@ -1,8 +1,9 @@
 import uuid
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any
 
-from sqlalchemy import Select, and_, func, select, update
+from sqlalchemy import Select, and_, func, select, tuple_, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -62,19 +63,21 @@ def find_run(
     *,
     engine_version: str,
     thresholds_hash: str,
+    facts_hash: str,
 ) -> ArrivalValidation | None:
     return db.scalar(
         select(ArrivalValidation).where(
             _subject_column(subject) == subject_id,
             ArrivalValidation.engine_version == engine_version,
             ArrivalValidation.thresholds_hash == thresholds_hash,
+            ArrivalValidation.facts_hash == facts_hash,
         )
     )
 
 
 def insert_run(db: Session, subject: ValidationSubject, values: dict[str, Any]) -> uuid.UUID | None:
-    """Insert a verdict unless this subject already has one for the same engine version and
-    thresholds; None means it did (D-2.19)."""
+    """Insert a verdict unless this subject already has one for the same engine version,
+    thresholds and facts; None means it did (D-5.24)."""
     column = _subject_column(subject)
     statement = (
         insert(ArrivalValidation)
@@ -84,6 +87,7 @@ def insert_run(db: Session, subject: ValidationSubject, values: dict[str, Any]) 
                 column,
                 ArrivalValidation.engine_version,
                 ArrivalValidation.thresholds_hash,
+                ArrivalValidation.facts_hash,
             ],
             index_where=column.isnot(None),
         )
@@ -93,8 +97,9 @@ def insert_run(db: Session, subject: ValidationSubject, values: dict[str, Any]) 
 
 
 def make_current(db: Session, validation: ArrivalValidation, subject: ValidationSubject) -> None:
-    """Flag `validation` as its subject's current verdict. The old one is cleared first, so
-    the one-current-per-subject unique index is never violated mid-statement."""
+    """Flag `validation` as its subject's current verdict, and as the latest run for its engine
+    version and thresholds. Old flags are cleared first, so the unique indexes on them are
+    never violated mid-statement."""
     column = _subject_column(subject)
     subject_id = validation.trip_id if subject == ValidationSubject.TRIP else validation.incident_id
     db.execute(
@@ -108,8 +113,19 @@ def make_current(db: Session, validation: ArrivalValidation, subject: Validation
     )
     db.execute(
         update(ArrivalValidation)
+        .where(
+            column == subject_id,
+            ArrivalValidation.engine_version == validation.engine_version,
+            ArrivalValidation.thresholds_hash == validation.thresholds_hash,
+            ArrivalValidation.is_latest_run,
+            ArrivalValidation.id != validation.id,
+        )
+        .values(is_latest_run=False)
+    )
+    db.execute(
+        update(ArrivalValidation)
         .where(ArrivalValidation.id == validation.id)
-        .values(is_current=True)
+        .values(is_current=True, is_latest_run=True)
     )
     db.refresh(validation)
 
@@ -177,7 +193,7 @@ def simulation_agreement(
     db: Session, *, engine_version: str, thresholds_hash: str
 ) -> list[tuple[SimulationLabel, ValidationOutcome, int]]:
     """Verdict counts per simulator ground-truth label, for one engine version and
-    threshold set (each simulated trip has at most one such verdict)."""
+    threshold set (only the latest such verdict of each simulated trip)."""
     rows = db.execute(
         select(Trip.simulation_label, ArrivalValidation.outcome, func.count())
         .join(Trip, Trip.id == ArrivalValidation.trip_id)
@@ -185,6 +201,7 @@ def simulation_agreement(
             Trip.simulation_label.isnot(None),
             ArrivalValidation.engine_version == engine_version,
             ArrivalValidation.thresholds_hash == thresholds_hash,
+            ArrivalValidation.is_latest_run,
         )
         .group_by(Trip.simulation_label, ArrivalValidation.outcome)
         .order_by(Trip.simulation_label, ArrivalValidation.outcome)
@@ -192,20 +209,31 @@ def simulation_agreement(
     return [(row[0], row[1], row[2]) for row in rows]
 
 
-def trips_without_run(
-    db: Session, *, engine_version: str, thresholds_hash: str, limit: int
-) -> list[uuid.UUID]:
-    """Trips that have no verdict yet for this engine version and threshold set."""
-    run = and_(
-        ArrivalValidation.trip_id == Trip.id,
-        ArrivalValidation.engine_version == engine_version,
-        ArrivalValidation.thresholds_hash == thresholds_hash,
+def trips_with_latest_facts(
+    db: Session,
+    *,
+    engine_version: str,
+    thresholds_hash: str,
+    after: tuple[datetime, uuid.UUID] | None,
+    limit: int,
+) -> list[tuple[Trip, str | None]]:
+    """One batch of all trips in (started_at, id) order, each with the facts fingerprint of
+    its latest verdict for this engine version and threshold set (None without one)."""
+    query = (
+        select(Trip, ArrivalValidation.facts_hash)
+        # At most one row per trip: uq_arrival_validations_latest_trip_run.
+        .outerjoin(
+            ArrivalValidation,
+            and_(
+                ArrivalValidation.trip_id == Trip.id,
+                ArrivalValidation.engine_version == engine_version,
+                ArrivalValidation.thresholds_hash == thresholds_hash,
+                ArrivalValidation.is_latest_run,
+            ),
+        )
+        .order_by(Trip.started_at, Trip.id)
+        .limit(limit)
     )
-    return list(
-        db.scalars(
-            select(Trip.id)
-            .where(~select(ArrivalValidation.id).where(run).exists())
-            .order_by(Trip.started_at, Trip.id)
-            .limit(limit)
-        ).all()
-    )
+    if after is not None:
+        query = query.where(tuple_(Trip.started_at, Trip.id) > after)
+    return [(row[0], row[1]) for row in db.execute(query)]

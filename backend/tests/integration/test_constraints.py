@@ -228,6 +228,7 @@ def _validation(trip_id: object, **overrides: object) -> ArrivalValidation:
         "thresholds": {},
         "engine_version": "1.0.0",
         "thresholds_hash": "t" * 64,
+        "facts_hash": "f" * 64,
     }
     return ArrivalValidation(**(values | overrides))
 
@@ -251,11 +252,22 @@ def test_only_one_current_validation_per_trip(db: Session) -> None:
         db.flush()
 
 
-def test_same_engine_version_and_thresholds_validate_a_trip_once(db: Session) -> None:
+def test_same_engine_version_thresholds_and_facts_validate_a_trip_once(db: Session) -> None:
+    trip = make_trip(db)
+    db.add(_validation(trip.id, is_current=False, is_latest_run=False))
+    db.add(_validation(trip.id, is_current=False, facts_hash="g" * 64))  # changed facts: fine
+    db.flush()
+    db.add(_validation(trip.id, is_current=False, is_latest_run=False))
+
+    with pytest.raises(IntegrityError, match="uq_arrival_validations_trip_run"):
+        db.flush()
+
+
+def test_only_one_latest_run_per_trip_engine_version_and_thresholds(db: Session) -> None:
     trip = make_trip(db)
     db.add(_validation(trip.id, is_current=False))
     db.flush()
-    db.add(_validation(trip.id, is_current=False))
+    db.add(_validation(trip.id, is_current=False, facts_hash="g" * 64))
 
-    with pytest.raises(IntegrityError, match="uq_arrival_validations_trip_run"):
+    with pytest.raises(IntegrityError, match="uq_arrival_validations_latest_trip_run"):
         db.flush()

@@ -5,10 +5,13 @@ without a database, while every distance comes from PostGIS on the geography typ
 (metres on the Earth's surface, D-2.1).
 """
 
+import hashlib
+import json
 import uuid
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from typing import Any
 
+from pydantic import BaseModel
 from sqlalchemy import ColumnElement, and_, func, literal, null, select
 from sqlalchemy.orm import Session
 
@@ -95,6 +98,22 @@ class ValidationFacts:
     requested_to_planned_m: float | None
     planned_to_actual_m: float | None
     requested_to_actual_m: float | None
+
+    def digest(self) -> str:
+        """Fingerprint of everything the engine sees. Part of a stored verdict's key, so a
+        moved entrance, a new radius or a changed neighbour gives a new verdict (D-5.24)."""
+        canonical = json.dumps(
+            asdict(self), default=_json_value, sort_keys=True, separators=(",", ":")
+        )
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _json_value(value: object) -> object:
+    if isinstance(value, uuid.UUID):
+        return str(value)
+    if isinstance(value, BaseModel):  # Coordinate
+        return value.model_dump(mode="json")
+    raise TypeError(f"Can't fingerprint a {type(value).__name__}")
 
 
 def _geog(coordinate: Coordinate) -> ColumnElement[Any]:

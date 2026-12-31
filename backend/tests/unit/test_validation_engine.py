@@ -386,3 +386,29 @@ def test_every_verdict_explains_itself() -> None:
     ]
     for case in cases:
         assert evaluate(case, DEFAULT_THRESHOLDS).explanation.strip()
+
+
+# --- Facts fingerprint -------------------------------------------------------------------
+
+
+def test_equal_facts_have_the_same_digest() -> None:
+    base = facts(pt("Main", rel(5.0)))
+    rebuilt = replace(base, points=(pt("Main", rel(5.0)),))
+    assert rebuilt.digest() == base.digest()
+
+
+def test_any_changed_fact_changes_the_digest() -> None:
+    point = pt("Main", rel(5.0))
+    base = facts(point)
+    changed = [
+        replace(base, points=(replace(point, actual=rel(5.1)),)),
+        replace(base, points=(replace(point, acceptance_radius_m=12.5),)),
+        replace(base, points=(replace(point, is_acceptable=not point.is_acceptable),)),
+        replace(base, points=()),
+        replace(base, actual_to_footprint_m=123.0),
+        replace(base, other_footprint=OtherFootprint(uuid.UUID(int=1), "Clinic")),
+        with_input(base, arrival_accuracy_m=49.0),
+        with_input(base, actual=Coordinate(lon=1.0, lat=2.0)),
+    ]
+    digests = {base.digest()} | {item.digest() for item in changed}
+    assert len(digests) == len(changed) + 1

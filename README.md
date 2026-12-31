@@ -37,11 +37,11 @@ There are four roles. Each sees only the pages and buttons it can use, and the s
 3. **Say where you ended up.** Click the map or enter the coordinates.
 4. **Describe the problem.** Choose what went wrong (address, entrance, driveway, parking location or side of the road), when it happened, and add a description.
 5. **Send it.** The application checks the report straight away and shows its verdict, for example: *"The car stopped 0 m from 'Side entrance, Fulton Street', a known wrong arrival point."*
-6. **Follow it.** **Incidents** lists your reports. Opening one shows its status, every status change so far and any notes engineers left.
+6. **Follow it.** **Incidents** lists your reports, plus wrong arrivals the application detected on your cars by itself. Opening one shows its status, every status change so far and any notes engineers left.
 
 If your connection drops while sending, press send again: the same report is stored only once. If your login expires, you enter your password again and keep what you typed.
 
-You only see your own cars, trips and reports.
+You only see your own cars and trips, your own reports, and incidents detected on your cars.
 
 ### Navigation engineer
 
